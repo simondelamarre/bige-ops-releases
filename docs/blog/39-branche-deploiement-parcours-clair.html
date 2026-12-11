@@ -9,7 +9,7 @@
 <p>Cette distinction devient importante après une fusion. Une branche peut disparaître alors que son commit et l’image construite restent valides. L’historique doit donc conserver les deux : la référence choisie pour comprendre la décision, le commit pour identifier ce qui a réellement été préparé.</p>
 <h2 id="le-service-garde-son-perimetre">Le service garde son périmètre</h2>
 <p>Une stack réunit souvent plusieurs services : application web, worker, API ou tâche planifiée. Ils peuvent partager le même dépôt sans devoir être redéployés ensemble à chaque changement.</p>
-<p>Bige Ops regroupe les services liés au dépôt sélectionné et laisse choisir ceux qui participent à l’opération. Une image commune peut ainsi mettre à jour <code>app</code> et <code>worker</code>, tandis qu’un service indépendant reste intact. L’interface garde le dépôt, la branche et les cibles dans la même lecture.</p>
+<p>Bige Ops regroupe les services liés au dépôt sélectionné et laisse choisir ceux qui participent à l’opération. Une même opération peut ainsi mettre à jour <code>app</code> et <code>worker</code>, chacun avec l’image exacte construite pour ce service, tandis qu’un service indépendant reste intact. L’interface garde le dépôt, la branche et les cibles dans la même lecture.</p>
 <p>La découverte part aussi de la configuration de la stack. Un service déclaré reste visible même si l’inventaire live ne le remonte pas encore correctement. L’absence d’une observation cloud ne doit pas effacer silencieusement une cible configurée ; elle doit apparaître comme une information à vérifier.</p>
 <h2 id="l-image-relie-code-et-execution">L’image relie code et exécution</h2>
 <p>Le déploiement ne se résume pas à un <code>git pull</code>. Le code devient une image, puis cette image devient le processus exécuté sur la cible. Bige Ops prend en charge deux chemins selon la configuration du service.</p>
@@ -27,6 +27,7 @@
 <h2 id="a-lire-aussi">À lire aussi</h2>
 <ul>
 <li><a href="../repos-vms-docker.html">Build, dépôts et déploiement dans Bige Ops →</a></li>
+<li><a href="41-comprendre-les-permissions-github-bige-ops.html">Comprendre les permissions GitHub demandées par Bige Ops →</a></li>
 <li><a href="../install.html">Installer Bige Ops sur macOS ou Linux →</a></li>
 <li><a href="../github-config.html">GitHub et historique de la configuration →</a></li>
 </ul>

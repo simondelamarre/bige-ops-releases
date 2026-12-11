@@ -23,3 +23,5 @@ HTML : [github-config.html](https://bige.dev/github-config.html)
 Mode expert (fichiers, diffs, commits) : [expert-config.html](https://bige.dev/expert-config.html)
 
 Repos app · VMs · Dockerfiles : [repos-vms-docker.html](https://bige.dev/repos-vms-docker.html)
+
+Permissions de la connexion GitHub : [pourquoi bige-ops demande `repo`, `workflow`, `read:user`, `read:org` et `read:packages`](https://bige.dev/blog/41-comprendre-les-permissions-github-bige-ops.html). Bige Ops ne demande pas `delete_repo` ; le token reste enregistré localement. [Voir le flow et les droits pas à pas](https://bige.dev/connexion-github.html).

@@ -50,6 +50,15 @@
       On ne mélange pas.
     </div>
 
+    <div class="callout">
+      <strong>Des permissions explicites et révocables.</strong>
+      La connexion demande <code>repo</code>, <code>workflow</code>,
+      <code>read:user</code>, <code>read:org</code> et <code>read:packages</code>. Elle ne demande pas
+      <code>delete_repo</code> et le token reste enregistré localement.
+      <a href="connexion-github.html">Voir le flow et les droits pas à pas ↗</a>
+      <a href="blog/41-comprendre-les-permissions-github-bige-ops.html">Comprendre chaque permission et retirer l’accès ↗</a>
+    </div>
+
     <figure class="diagram">
       <pre class="mermaid">
 flowchart TB
