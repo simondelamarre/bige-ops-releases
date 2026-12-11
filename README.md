@@ -107,14 +107,23 @@ Avant de déployer, la simulation t’en donne une estimation dans l’app, sur 
 2. **Simule et teste** : connecte-toi avec GitHub, choisis un dossier, pars d’une stack prête et lance-la en local.
 3. **Déploie** : tu connectes ton compte cloud quand tu es prêt, tu relis le plan, tu déploies.
 
-## Nouveautés 0.11
+## Nouveautés 0.16
 
-- **OVHcloud en bêta**, aux côtés d’Outscale : simulation, estimation et infrastructure Public Cloud. La recette sur un compte OVHcloud réel reste à réaliser ; l’import d’une infrastructure existante n’est pas pris en charge.
-- **Mise en veille des stacks multi-VM compatibles**, avec réveil à la visite et suivi de la remise en route.
-- **Migrations mieux suivies** : progression, rapports, arrêt et reprise des copies Object Storage.
-- **Rapports d’opérations et notes cloud** : dépenses mensuelles, activité et vulnérabilités pour préparer les décisions ; Markdown, canvas, présentations et tableurs pour les consigner et les partager.
+Ta stack est en ligne : la 0.16 s’occupe de la suite.
 
-[Lire les changements et les limites de la version 0.11.1 →](https://github.com/simondelamarre/bige-ops-releases/releases/tag/v0.11.1)
+- **Tes domaines, vérifiés.** Déclare le nom de chaque stack : bige-ops te donne l’enregistrement DNS à créer et vérifie la propagation sur trois résolveurs publics, Cloudflare reconnu. [Lire](https://bige.dev/blog/44-exploiter-une-stack-domaines-ssh-console.html)
+- **La pause au bon endroit.** Toute la simulation, une stack ou une seule VM, depuis Visual, Déploiements ou Inventory ; la reprise démarre les bases avant les apps. [Lire](https://bige.dev/blog/45-pause-stack-ou-vm-perimetre.html)
+- **Tes bases, de bout en bout.** Importe un dump fait ailleurs, migre une base MongoDB que seul ton poste atteint, suis les migrations longues en arrière-plan, copie la chaîne de connexion derrière un tunnel privé. [Lire](https://bige.dev/blog/42-bases-de-donnees-importer-migrer-restaurer.html)
+- **Des buckets réglés et prouvés.** Visibilité, CORS, cycle de vie et chiffrement appliqués par l’API S3, puis vérifiés sur le bucket réel, y compris à la fin d’une migration. [Lire](https://bige.dev/blog/43-bucket-object-storage-configurer-prouver.html)
+- **Des vulnérabilités suivies jusqu’au bout.** Chaque scan priorise, groupe les CVE d’un même composant et suit chaque problème d’un scan à l’autre ; un agent peut vérifier les candidats dans ton code déployé et laisser ses preuves.
+- **Un shell en un clic.** Bouton SSH sur chaque VM en marche, dans son propre onglet du terminal, bastion compris.
+- **Une console lisible.** Renomme ce que ton cloud affiche, sans recréer une seule ressource.
+- **OVHcloud, toujours en bêta.** La palette Visual reprend ce que le générateur OVHcloud construit vraiment, avec ses gabarits. La recette sur un compte réel reste à faire.
+- **GitHub et agents.** Crée le dépôt d’un cloud dans une organisation GitHub (nouvelle permission `read:org`, [le flow et les droits expliqués](https://bige.dev/connexion-github.html)), choisis ton modèle OpenRouter, laisse l’agent de notes lire les bases et modèles du dossier.
+
+**Plus de soixante corrections**, surtout pour la production : une sauvegarde qui échoue s’affiche en échec, chaque service fait tourner ses journaux, MongoDB garde ses données en passant en replica set et s’arrête avec sa cause quand il ne répond plus, une VM redimensionnée est attendue avant le déploiement, une IP publique renommée garde sa VM, la facturation garde le dernier relevé quand le fournisseur ne répond pas.
+
+[Toutes les nouveautés et corrections de la version 0.16.0 →](https://github.com/simondelamarre/bige-ops-releases/releases/tag/v0.16.0)
 
 Les recettes sur de vrais comptes cloud restent séparées des tests automatisés : avant une infra critique, garde un expert dans la boucle.
 
