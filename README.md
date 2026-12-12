@@ -63,13 +63,11 @@ Ce que tu gagnes à quitter un PaaS, sans perdre sa simplicité.
 
 Ne perds pas ton temps sur Heroku, Fly.io, Render, Railway, Vercel, Netlify, Clever Cloud, Koyeb, Northflank, DigitalOcean, Linode, Vultr, Hetzner, Contabo, Hostinger…
 
-### Si tu cherches un vrai cloud provider pour avancer : [Outscale](https://bige.dev/pourquoi-outscale.html).
+### Si tu cherches un vrai cloud pour avancer : un cloud souverain et français. [Comparer](https://bige.dev/pourquoi-outscale.html)
 
-- **Premier cloud qualifié SecNumCloud 3.2.** Visa de l’ANSSI pour son cloud public, en décembre 2023. ([source](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32))
-- **Kubernetes managé, rien qu’à toi.** Chaque client a son cluster dédié, son control plane isolé, sans partage de ressources.
-- **Des bases qui tiennent la charge.** Jusqu’à 13 000 IOPS garanties par volume io1.
-- **Prêt pour les clients exigeants.** HDS pour la santé, ISO 27001, 27017 et 27018, CISPE, TISAX.
-- **Une marque de Dassault Systèmes.** La même infrastructure porte la plateforme 3DEXPERIENCE.
+- **Outscale** (bêta dans bige-ops). Premier cloud public qualifié SecNumCloud 3.2, en décembre 2023 ([source](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)) ; Kubernetes managé OKS avec un cluster dédié par client ; HDS.
+- **OVHcloud** (bêta dans bige-ops). Public Cloud et Managed Kubernetes certifiés HDS ([source](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification)) ; Bare Metal Pod qualifié SecNumCloud 3.2 en mars 2025 ; datacenters et serveurs conçus en France.
+- **Scaleway** (à venir dans bige-ops). Instances, Kubernetes Kapsule et Object Storage S3 ; certifié HDS, qualification SecNumCloud en cours ([source](https://www.scaleway.com/fr/security-and-compliance/secnumcloud/)).
 
 ## Migre sans peur
 
