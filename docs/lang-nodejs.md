@@ -1,6 +1,6 @@
-# Node.js sur Outscale
+# Node.js sur un cloud souverain
 
-Express, Fastify, NestJS, Next.js : l’écosystème Node.js fait tourner une bonne part des API et des fronts modernes. Sur Outscale, bige-ops le pose en mono-VM, en multi-VM derrière un LBU ou sur OKS, et lit tes dépôts pour trouver les pages et les API accessibles sans connexion, et les bibliothèques qui ont une faille connue.
+Express, Fastify, NestJS, Next.js : l’écosystème Node.js fait tourner une bonne part des API et des fronts modernes. Sur Outscale ou OVHcloud, bige-ops le pose en mono-VM, en multi-VM derrière un LBU ou sur OKS, et lit tes dépôts pour trouver les pages et les API accessibles sans connexion, et les bibliothèques qui ont une faille connue.
 
 **En bref.** Runtime nodejs dans bige-ops : API sur le port 3001, front sur le 3000, 512 MiB par service par défaut. C’est le langage que bige-ops analyse le plus en détail : routes de huit frameworks back, failles côté navigateur (React, Vue, Svelte) et bibliothèques npm comparées aux failles connues.
 
@@ -16,13 +16,15 @@ Express, Fastify, NestJS, Next.js : l’écosystème Node.js fait tourner une bo
 - **tRPC** : Des API typées de bout en bout sans schéma séparé. Les routeurs tRPC sont lus ; protectedProcedure et publicProcedure disent qui est protégé. ([doc](https://trpc.io/docs) · [OpenCVE](https://app.opencve.io/cve/?vendor=trpc&product=trpc))
 - **React, Vue, Svelte** : Côté front, bige-ops cherche le code injecté qui s’exécute dans le navigateur de tes utilisateurs (XSS) : dangerouslySetInnerHTML (React, Next.js), v-html (Vue), {@html} (Svelte) et les affectations innerHTML. Docs : Vue, Svelte. ([doc](https://react.dev/) · [OpenCVE](https://app.opencve.io/cve/?vendor=facebook&product=react) · [OpenCVE](https://app.opencve.io/cve/?vendor=vuejs&product=vue) · [OpenCVE](https://app.opencve.io/cve/?vendor=svelte&product=svelte))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Dans bige-ops, le runtime nodejs donne une API sur le port 3001 et un front sur le 3000 (512 MiB chacun), construits depuis le Dockerfile de ton dépôt. Le front peut être une SPA servie par Node (--web spa), le même runtime que l’API (--web same, typique de Next.js) ou absent.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout custom --runtime nodejs --web same --worker \

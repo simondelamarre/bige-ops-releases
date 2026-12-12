@@ -1,14 +1,30 @@
-# Jakarta EE + OpenSearch + PostgreSQL sur Outscale
+# Jakarta EE + OpenSearch + PostgreSQL sur un cloud souverain
 
-Le socle de nombreuses applications métier : un serveur Jakarta EE, PostgreSQL pour les transactions, un moteur de recherche pour le plein texte et les journaux. bige-ops pose ce trio sur Outscale en multi-VM, avec une VM de recherche dédiée et son volume BSU.
+Le socle de nombreuses applications métier : un serveur Jakarta EE, PostgreSQL pour les transactions, un moteur de recherche pour le plein texte et les journaux. bige-ops pose ce trio sur Outscale ou OVHcloud en multi-VM, avec une VM de recherche dédiée et son volume BSU.
 
 **En bref.** Topologie multi-vm : VM app tinav6.c8r16p2 (serveur Jakarta EE) derrière un LBU, PostgreSQL 17 sur VM privée tinav6.c4r16p2, OpenSearch sur VM privée dédiée tinav6.c4r16p2 avec 200 GiB de BSU, backups OOS, NAT.
 
-## Pourquoi cette stack tourne bien sur Outscale
+## Sur un cloud souverain français
+
+Cet exemple est chiffré sur **Outscale**. bige-ops compose la même stack pour **OVHcloud**, en bêta ; **Scaleway** est à venir. Trois opérateurs français : tu choisis le tien au moment de déployer. [Comparer les trois clouds](https://bige.dev/pourquoi-outscale.html)
+
+### Outscale, le cloud de cet exemple
 
 - **Des bases rapides et stables** : Les volumes io1 garantissent jusqu’à 13 000 IOPS par volume : tes requêtes gardent des temps de réponse réguliers, même sous charge. [Volumes](https://docs.outscale.com/en/userguide/About-Volumes.html)
 - **Un réseau privé et des sauvegardes sûres** : Tes bases restent dans le réseau privé de ton projet, jamais exposées à Internet. Les sauvegardes partent vers l’Object Storage, compatible S3 et répliqué entre plusieurs zones.
-- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Pourquoi Outscale](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Comparer les clouds](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+
+### OVHcloud, en bêta
+
+- **La même architecture** : instances Public Cloud, réseau privé avec passerelle, Load Balancer, Object Storage compatible S3 ou Managed Kubernetes. La recette sur un compte réel reste à faire.
+- **Une estimation sur la grille publique** : bige-ops chiffre la simulation sur le catalogue Public Cloud d’OVHcloud, ligne par ligne.
+- **Prêt pour les clients exigeants** : instances Public Cloud, Managed Kubernetes et Object Storage certifiés HDS ; Bare Metal Pod qualifié SecNumCloud 3.2. [Certification HDS](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification)
+
+### Scaleway, à venir
+
+- **Les mêmes briques** : Instances, Block Storage, Load Balancer, Object Storage compatible S3 et Kubernetes Kapsule.
+- **Une intégration à venir** : la simulation et le test en local fonctionnent déjà sans cloud ; le déploiement et l’estimation Scaleway arriveront avec l’intégration.
+- **Prêt pour les clients exigeants** : certifié HDS, qualification SecNumCloud en cours. [SecNumCloud chez Scaleway](https://www.scaleway.com/fr/security-and-compliance/secnumcloud/)
 
 ## Architecture
 
@@ -28,7 +44,7 @@ VM app tinav6.c8r16p2 (serveur Jakarta EE) derrière LBU ; PostgreSQL 17 (tinav6
 | EIP VM erp-app (attachée) | IP publique de la VM app |
 | EIP NAT (attachée supplémentaire) | IP publique du NAT |
 
-L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation.
+L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation ; sur OVHcloud, elle part du catalogue Public Cloud.
 
 
 
@@ -96,12 +112,12 @@ Avec ta clé OpenCVE, chaque composant reconnu (image, paquet installé) est rap
 | WildFly, Payara, Open Liberty | [WildFly](https://app.opencve.io/cve/?vendor=redhat&product=wildfly) · [Payara](https://app.opencve.io/cve/?vendor=payara&product=payara) · [Open Liberty](https://app.opencve.io/cve/?vendor=ibm&product=open_liberty) | fiche de référence (pas encore reconnu automatiquement) |
 | JDK, Hibernate | [OpenJDK](https://app.opencve.io/cve/?vendor=oracle&product=openjdk) · [Hibernate ORM](https://app.opencve.io/cve/?vendor=hibernate&product=hibernate_orm) | fiche de référence (pas encore reconnu automatiquement) |
 
-L’analyse du code Java arrive ; ta stack est déjà couverte : composants et images comparés aux failles connues avec OpenCVE et classés selon leur exposition. Détail : Java sur Outscale.
+L’analyse du code Java arrive ; ta stack est déjà couverte : composants et images comparés aux failles connues avec OpenCVE et classés selon leur exposition. Détail : Java sur un cloud souverain.
 
 ## Avant le deploy
 
 - `validate` (services custom, HTTPS sans ORN EIM refusé, rappel NAT pour les VMs privées)
-- `preflight` : clés Outscale, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
+- `preflight` : clés du fournisseur cloud, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
 - `plan` : Terraform, risques de perte de données ; buckets OOS protégés
 - Vulnérabilités : failles connues des composants (OpenCVE) classées selon leur exposition, `latest` signalé, dépôts relus sur ton poste, sans clé ni IA
 

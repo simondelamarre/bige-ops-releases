@@ -1,36 +1,53 @@
-# Pourquoi bige-ops a choisi Outscale
+# Pourquoi des clouds souverains et français
 
-Outscale est l’un des clouds intégrés en bêta dans bige-ops, aux côtés d’OVHcloud. Outscale maîtrise ses technologies, de la VM au Kubernetes managé, et publie sa grille tarifaire.
+bige-ops déploie ta stack sur ton propre compte, chez un opérateur français : **Outscale** et **OVHcloud** sont intégrés en bêta, **Scaleway** est à venir. Les trois peuvent héberger tes données en France, publient leurs tarifs et répondent aux exigences de la santé. bige-ops est indépendant de ces trois fournisseurs : il ne vend ni machine ni service, c’est toi qui choisis.
 
 ## L’humain d’abord
 
 Quand tu choisis un cloud, tu ne paies pas que des VMs : tu paies surtout les équipes qui construisent et font vivre ton produit. Les garder concentrées sur ce qui compte est la priorité numéro un d’un dirigeant. Un cloud bien conçu et un outillage simple leur rendent ce temps.
 
-C’est aussi ce qui nous plaît chez Outscale : une équipe soudée, à taille humaine, qui conçoit et opère son propre cloud depuis 2010, à Saint-Cloud.
+Trois opérateurs français, trois histoires : Outscale conçoit et opère son cloud depuis 2010 à Saint-Cloud ; OVHcloud, fondé en 1999 à Roubaix, fabrique ses serveurs et exploite ses propres datacenters ; Scaleway, filiale du groupe iliad, opère ses datacenters en région parisienne.
 
-## Des technologies maîtrisées
+## Trois clouds, côte à côte
 
-- **Un cloud complet** : VMs Tina, volumes BSU, Object Storage, LBU, réseau privé (Net), avec une API unique. [Documentation](https://docs.outscale.com/)
-- **Des performances garanties** : jusqu’à 13 000 IOPS provisionnées par volume io1.
-- **Kubernetes managé (OKS)** : un cluster dédié par client, control plane isolé, sans partage de ressources. [À propos d’OKS](https://docs.outscale.com/fr/userguide/À-propos-d-OKS.html) · [communiqué de juin 2026](https://www.3ds.com/fr/newsroom/press-releases/outscale-experiences-2026-outscale-strengthens-its-sovereign-cloud-and-ai-foundation-critical-organizations)
-- **Une offre qui avance** : bases de données managées (NuoDB) et AI Factories, annoncées en juin 2026. [OUTSCALE Experiences 2026](https://www.3ds.com/fr/newsroom/press-releases/outscale-experiences-2026-outscale-strengthens-its-sovereign-cloud-and-ai-foundation-critical-organizations)
+| Cloud | Dans bige-ops | Confiance |
+| --- | --- | --- |
+| **Outscale** | Bêta : VM, OKS, Object Storage, estimation | SecNumCloud 3.2 (cloud public), HDS |
+| **OVHcloud** | Bêta : instances Public Cloud, Load Balancer, Managed Kubernetes, Object Storage, estimation | HDS sur le Public Cloud ; SecNumCloud 3.2 sur Bare Metal Pod |
+| **Scaleway** | À venir | HDS ; qualification SecNumCloud en cours |
 
-## La confiance, prouvée
+La bêta OVHcloud est générée et testée en automatique ; sa recette sur un compte réel reste à faire. Le détail est dans le [périmètre](https://bige.dev/perimetre.html). La simulation et le test en local ne dépendent d’aucun cloud : tu peux composer ta stack dès aujourd’hui et choisir ton fournisseur au moment de déployer.
 
-- **Pionnier de SecNumCloud** : premier fournisseur d’infrastructure cloud à obtenir le visa de sécurité ANSSI pour SecNumCloud, en décembre 2019.
-- **Premier qualifié SecNumCloud 3.2** : premier opérateur cloud à recevoir le visa ANSSI SecNumCloud 3.2 pour ses services Cloud public, en décembre 2023. [Communiqué](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32) · [SecNumCloud (ANSSI)](https://cyber.gouv.fr/secnumcloud)
-- **Certifications** : HDS, ISO 27001, 27017 et 27018, CISPE, TISAX.
-- **Une marque de Dassault Systèmes** : la même infrastructure porte la plateforme 3DEXPERIENCE.
+## Outscale
 
-## Une grille publique
+- **Un cloud complet, une API unique** : VMs, volumes BSU jusqu’à 13 000 IOPS provisionnées en io1, Object Storage, load balancers (LBU), réseau privé (Net). [Documentation Outscale](https://docs.outscale.com/)
+- **Kubernetes managé (OKS)** : un cluster dédié par client, avec un control plane isolé. [À propos d’OKS](https://docs.outscale.com/fr/userguide/À-propos-d-OKS.html)
+- **SecNumCloud 3.2** : premier opérateur à recevoir le visa ANSSI SecNumCloud 3.2 pour ses services cloud public, en décembre 2023 ; certifié HDS, ISO 27001 et TISAX. [Communiqué](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+- **Une offre qui avance** : marque de Dassault Systèmes, Outscale a annoncé en juin 2026 des bases de données managées et des AI Factories. [OUTSCALE Experiences 2026](https://www.3ds.com/fr/newsroom/press-releases/outscale-experiences-2026-outscale-strengthens-its-sovereign-cloud-and-ai-foundation-critical-organizations)
 
-Outscale publie sa grille tarifaire. C’est elle que bige-ops embarque : l’estimation de ta simulation part de la grille publique, ligne par ligne ; les engagements et les remises négociées avec Outscale s’appliquent ensuite sur ta facture. [Tarifs Outscale](https://fr.outscale.com/tarifs/)
+## OVHcloud
+
+- **Un Public Cloud complet** : instances, Block Storage, Object Storage compatible S3, Load Balancer, réseau privé vRack. [Public Cloud OVHcloud](https://www.ovhcloud.com/fr/public-cloud/)
+- **Kubernetes managé** : Managed Kubernetes Service, avec un control plane opéré par OVHcloud et des nœuds que tu dimensionnes.
+- **Données de santé** : les instances Public Cloud, Managed Kubernetes et l’Object Storage figurent dans le périmètre certifié HDS. [Certification HDS](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification)
+- **SecNumCloud 3.2** : Bare Metal Pod est qualifié depuis mars 2025. C’est une offre distincte du Public Cloud que bige-ops pilote. [Bare Metal Pod qualifié SecNumCloud](https://www.ovhcloud.com/fr/bare-metal/secnumcloud/)
+
+## Scaleway
+
+- **Un cloud européen complet** : Instances, Block Storage, Object Storage compatible S3, Load Balancer, réseau privé, en France, aux Pays-Bas et en Pologne. [Documentation Scaleway](https://www.scaleway.com/en/docs/)
+- **Kubernetes managé** : Kubernetes Kapsule, avec un control plane opéré par Scaleway.
+- **Données de santé** : certifié HDS ; Scaleway a été retenu en 2026 pour accueillir le Health Data Hub. [Annonce](https://www.scaleway.com/en/scaleway-selected-to-support-frances-health-data-hub-in-its-transition-to-a-sovereign-cloud/)
+- **SecNumCloud** : qualification engagée, pas encore obtenue. [SecNumCloud chez Scaleway](https://www.scaleway.com/fr/security-and-compliance/secnumcloud/) · [Scaleway et la chaleur des serveurs](https://bige.dev/blog/06-scaleway-qarnot-chaleur-serveurs.html)
+
+## Des grilles publiques
+
+Les trois publient leur grille tarifaire. bige-ops embarque celles d’Outscale et d’OVHcloud : l’estimation de ta simulation part de la grille publique, ligne par ligne ; les engagements et les remises négociées s’appliquent ensuite sur ta facture. Le catalogue Scaleway arrivera avec son intégration. [Tarifs Outscale](https://fr.outscale.com/tarifs/) · [Tarifs OVHcloud](https://www.ovhcloud.com/fr/public-cloud/prices/) · [Tarifs Scaleway](https://www.scaleway.com/en/pricing/)
 
 ## Ce que ça change pour toi
 
-- **Tu sais où sont tes données** : en France, chez un opérateur qualifié SecNumCloud 3.2.
+- **Tu sais où sont tes données** : en France, chez un opérateur français, dans la région que tu choisis.
 - **Tu lis l’estimation avant de déployer** : la grille publique, ligne par ligne ; les remises d’engagement viennent en plus.
-- **Tu grandis sans changer de cloud** : d’une machine à Kubernetes managé, avec la même API et les mêmes outils.
-- **Tu réponds aux exigences de tes clients** : santé (HDS), secteur public (SecNumCloud), industrie automobile (TISAX).
+- **Tu n’es pas enfermé** : ta configuration reste dans ton Git et le Terraform généré dans ton projet. bige-ops n’appartient à aucun des trois fournisseurs.
+- **Tu réponds aux exigences de tes clients** : HDS chez les trois ; pour SecNumCloud, vérifie la qualification de l’offre précise que tu utilises. [Les questions à poser](https://bige.dev/blog/18-souverainete-cloud-questions.html)
 
 HTML : [pourquoi-outscale.html](https://bige.dev/pourquoi-outscale.html)

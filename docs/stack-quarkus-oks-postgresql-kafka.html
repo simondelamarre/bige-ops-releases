@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Quarkus sur OKS avec PostgreSQL et Kafka", "description": "Quarkus sur OKS avec PostgreSQL 17 et Kafka : control plane HA, HPA, LBU HTTPS, backups OOS, CVE.", "inLanguage": "fr", "url": "https://bige.dev/stack-quarkus-oks-postgresql-kafka.html", "keywords": "Quarkus, Java, Kafka, SmallRye Reactive Messaging, PostgreSQL, Hibernate, Panache, GraalVM, Kubernetes, OKS, HPA, Outscale, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "Quarkus sur OKS avec PostgreSQL et Kafka", "item": "https://bige.dev/stack-quarkus-oks-postgresql-kafka.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Quarkus sur OKS avec PostgreSQL et Kafka", "description": "Quarkus sur OKS avec PostgreSQL 17 et Kafka : control plane HA, HPA, LBU HTTPS, backups OOS, CVE.", "inLanguage": "fr", "url": "https://bige.dev/stack-quarkus-oks-postgresql-kafka.html", "keywords": "Quarkus, Java, Kafka, SmallRye Reactive Messaging, PostgreSQL, Hibernate, Panache, GraalVM, Kubernetes, OKS, HPA, Outscale, OVHcloud, Scaleway, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "Quarkus sur OKS avec PostgreSQL et Kafka", "item": "https://bige.dev/stack-quarkus-oks-postgresql-kafka.html"}]}]}</script>
 <link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
@@ -56,15 +56,29 @@ flowchart TB
       <figcaption>Une entrée publique ; Kafka et PostgreSQL internes.</figcaption>
     </figure>
 
-    <h2 id="pourquoi-outscale">Pourquoi cette stack tourne bien sur Outscale</h2>
+    <h2 id="pourquoi-outscale">Sur un cloud souverain français</h2>
+    <p>Cet exemple est chiffré sur <strong>Outscale</strong>. bige-ops compose la même stack pour <strong>OVHcloud</strong>, en bêta ; <strong>Scaleway</strong> est à venir. Trois opérateurs français : tu choisis le tien au moment de déployer. <a href="pourquoi-outscale.html">Comparer les trois clouds</a>.</p>
+    <h3 id="chez-outscale">Outscale, le cloud de cet exemple</h3>
     <ul>
       <li><strong>Kubernetes managé, rien qu’à toi</strong> : OKS te donne un cluster dédié, avec son control plane isolé et sans partage de ressources. Tu déploies tes services, Outscale opère le cluster. <a href="https://docs.outscale.com/fr/userguide/%C3%80-propos-d-OKS.html" target="_blank" rel="noopener noreferrer">OKS</a></li>
       <li><strong>Des bases rapides et stables</strong> : Les volumes io1 garantissent jusqu’à 13 000 IOPS par volume : tes requêtes gardent des temps de réponse réguliers, même sous charge. <a href="https://docs.outscale.com/en/userguide/About-Volumes.html" target="_blank" rel="noopener noreferrer">Volumes</a></li>
       <li><strong>Un réseau privé et des sauvegardes sûres</strong> : Tes bases restent dans le réseau privé de ton projet, jamais exposées à Internet. Les sauvegardes partent vers l’Object Storage, compatible S3 et répliqué entre plusieurs zones.</li>
-      <li><strong>Prêt pour les clients exigeants</strong> : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. <a href="pourquoi-outscale.html">Pourquoi Outscale</a> · <a href="https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32" target="_blank" rel="noopener noreferrer">SecNumCloud 3.2</a></li>
+      <li><strong>Prêt pour les clients exigeants</strong> : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. <a href="pourquoi-outscale.html">Comparer les clouds</a> · <a href="https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32" target="_blank" rel="noopener noreferrer">SecNumCloud 3.2</a></li>
+    </ul>
+    <h3 id="chez-ovhcloud">OVHcloud, en bêta</h3>
+    <ul>
+      <li><strong>La même architecture</strong> : instances Public Cloud, réseau privé avec passerelle, Load Balancer, Object Storage compatible S3 ou Managed Kubernetes. La recette sur un compte réel reste à faire.</li>
+      <li><strong>Une estimation sur la grille publique</strong> : bige-ops chiffre la simulation sur le catalogue Public Cloud d’OVHcloud, ligne par ligne.</li>
+      <li><strong>Prêt pour les clients exigeants</strong> : instances Public Cloud, Managed Kubernetes et Object Storage certifiés HDS ; Bare Metal Pod qualifié SecNumCloud 3.2. <a href="https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification" target="_blank" rel="noopener noreferrer">Certification HDS</a></li>
+    </ul>
+    <h3 id="chez-scaleway">Scaleway, à venir</h3>
+    <ul>
+      <li><strong>Les mêmes briques</strong> : Instances, Block Storage, Load Balancer, Object Storage compatible S3 et Kubernetes Kapsule.</li>
+      <li><strong>Une intégration à venir</strong> : la simulation et le test en local fonctionnent déjà sans cloud ; le déploiement et l’estimation Scaleway arriveront avec l’intégration.</li>
+      <li><strong>Prêt pour les clients exigeants</strong> : certifié HDS, qualification SecNumCloud en cours. <a href="https://www.scaleway.com/fr/security-and-compliance/secnumcloud/" target="_blank" rel="noopener noreferrer">SecNumCloud chez Scaleway</a></li>
     </ul>
 
-    <h2 id="architecture">Architecture sur Outscale</h2>
+    <h2 id="architecture">Architecture de l’exemple sur Outscale</h2>
     <ul>
       <li><strong>Control plane</strong> <code>cp.3.masters.small</code> (HA) et <strong>nodepool</strong> de 3 nœuds <code>tinav6.c4r8p2</code> (12 vCPU, 24 GiB) : l’empreinte réduite de Quarkus laisse de la place à l’HPA.</li>
       <li><strong>api</strong> : Quarkus en runtime <code>java</code>, 512 MiB par réplica, HPA de 2 à 8 sur 70 % de CPU. <strong>worker</strong> : consumers Kafka (SmallRye Reactive Messaging).</li>
@@ -78,7 +92,7 @@ flowchart TB
       <tr><td>OKS control plane — cp.3.masters.small</td><td>control plane HA (3 masters)</td></tr>
       <tr><td>Nodepool default — tinav6.c4r8p2 × 3</td><td>3 nœuds : 12 vCPU, 24 GiB, disques inclus</td></tr>
     </table>
-    <p>L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation.</p>
+    <p>L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation ; sur OVHcloud, elle part du catalogue Public Cloud.</p>
     <p><strong>LBU de l’API.</strong> Le Service <code>api</code> crée un LBU, en plus des lignes ci-dessus.</p>
     <p>Le projet utilisé, à reproduire chez toi :</p>
     <pre>bige-ops init -n stack-quarkus-oks-postgresql-kafka
@@ -163,13 +177,13 @@ components:
       <tr><td>Quarkus, Hibernate ORM</td><td><a href="https://app.opencve.io/cve/?vendor=redhat&amp;product=quarkus" target="_blank" rel="noopener noreferrer">Quarkus</a> · <a href="https://app.opencve.io/cve/?vendor=hibernate&amp;product=hibernate_orm" target="_blank" rel="noopener noreferrer">Hibernate ORM</a></td><td>fiche de référence (pas encore reconnu automatiquement)</td></tr>
       <tr><td>JDK</td><td><a href="https://app.opencve.io/cve/?vendor=oracle&amp;product=openjdk" target="_blank" rel="noopener noreferrer">OpenJDK</a></td><td>fiche de référence (pas encore reconnu automatiquement)</td></tr>
     </table>
-    <p>L’analyse du code Java arrive ; ta stack est déjà couverte : composants et images comparés aux failles connues avec OpenCVE, classés selon leur exposition sur OKS. Détail : <a href="lang-java.html">Java sur Outscale</a>.</p>
+    <p>L’analyse du code Java arrive ; ta stack est déjà couverte : composants et images comparés aux failles connues avec OpenCVE, classés selon leur exposition sur OKS. Détail : <a href="lang-java.html">Java sur un cloud souverain</a>.</p>
 
 
     <h2 id="avant-deploy">Ce que bige-ops vérifie avant le deploy</h2>
     <ul>
       <li><code>bige-ops validate</code> : structure du projet, services custom (une image est requise pour un pod), HTTPS par <code>expose.tls.server_certificate_id</code> (ORN EIM).</li>
-      <li><code>bige-ops preflight</code> : clés Outscale présentes, OMI résolue, stack déclarée, IP des hôtes après l’apply, Dockerfile trouvé, secrets de build et d’exécution présents dans le coffre, jeton GitHub pour les dépôts privés, et alerte si une base n’a pas de backup vers OOS. Une erreur bloque le deploy.</li>
+      <li><code>bige-ops preflight</code> : clés du fournisseur cloud présentes, OMI résolue, stack déclarée, IP des hôtes après l’apply, Dockerfile trouvé, secrets de build et d’exécution présents dans le coffre, jeton GitHub pour les dépôts privés, et alerte si une base n’a pas de backup vers OOS. Une erreur bloque le deploy.</li>
       <li><code>bige-ops plan</code> : le plan Terraform et les specs OKS avant tout apply, avec les risques de perte de données signalés ; les buckets OOS sont protégés contre la destruction.</li>
       <li><strong>Vulnérabilités</strong> : composants de la stack comparés aux failles connues avec OpenCVE et classés selon leur exposition, images en <code>latest</code> signalées, dépôts relus sur ton poste, sans clé ni IA.</li>
     </ul>
@@ -253,7 +267,7 @@ components:
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

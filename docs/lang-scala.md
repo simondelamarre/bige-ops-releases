@@ -1,6 +1,6 @@
-# Scala sur Outscale
+# Scala sur un cloud souverain
 
-Scala marie programmation fonctionnelle et JVM : Play pour le web, Pekko ou Akka pour les systèmes d’acteurs distribués et le streaming. Sur Outscale, bige-ops les déploie comme des services JVM, sur OKS ou en multi-VM.
+Scala marie programmation fonctionnelle et JVM : Play pour le web, Pekko ou Akka pour les systèmes d’acteurs distribués et le streaming. Sur Outscale ou OVHcloud, bige-ops les déploie comme des services JVM, sur OKS ou en multi-VM.
 
 **En bref.** Scala tourne sur la JVM : runtime java dans bige-ops (port 8080, 1 GiB), image construite par sbt depuis ton Dockerfile.
 
@@ -10,13 +10,15 @@ Scala marie programmation fonctionnelle et JVM : Play pour le web, Pekko ou Akka
 - **Apache Pekko et Akka** : Acteurs, clustering, streams : Apache Pekko est le fork communautaire de la fondation Apache ; Akka poursuit sa route de son côté. ([doc](https://pekko.apache.org/) · [OpenCVE](https://app.opencve.io/cve/?vendor=apache&product=pekko) · [OpenCVE](https://app.opencve.io/cve/?vendor=lightbend&product=akka))
 - **sbt** : L’outil de build Scala ; sbt-native-packager produit l’image ou l’archive à déployer. ([doc](https://www.scala-sbt.org/) · [OpenCVE](https://app.opencve.io/cve/?vendor=scala-lang&product=scala))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Déclare tes services Scala en runtime java : 1 GiB et le port 8080 par défaut, à ajuster selon le heap. Sur OKS, un cluster Pekko trouve ses pairs par l’API Kubernetes ; en multi-VM, les services partagent la VM app.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout custom --runtime java --web none --worker \

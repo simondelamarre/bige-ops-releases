@@ -27,6 +27,11 @@
 
     <h1 id="lbu-l-entree-publique">LBU · l’entrée publique</h1>
     <p class="lead">Le <strong>LBU</strong> (Load Balancer Unit) est le load balancer d’Outscale : la porte d’entrée HTTP ou HTTPS de tes layouts multi-VM. bige-ops le crée avec ses listeners, son health check et ses VMs backend, et sait y brancher un certificat EIM pour le HTTPS.</p>
+
+    <div class="callout">
+      <strong>Chez OVHcloud et Scaleway.</strong>
+      Chez <strong>OVHcloud</strong>, le Load Balancer Public Cloud joue ce rôle : en bêta dans bige-ops, recette sur un compte réel à faire. Chez <strong>Scaleway</strong>, ce sera le Load Balancer Scaleway, à venir.
+    </div>
     <div class="callout">
       <strong>À retenir.</strong>
       Le public tape le <strong>nom DNS</strong> du LBU, attribué
@@ -173,7 +178,7 @@ flowchart LR
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

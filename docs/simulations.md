@@ -1,6 +1,6 @@
 # Projets, simulations & promote
 
-Workspace (dossier local) → compte (`accounts/<id>/` = un compte Outscale, credentials + inventory + `shared.yaml`) → simulations (`accounts/<id>/simulations/<name>/`).
+Workspace (dossier local) → compte (`accounts/<id>/` = un compte cloud : Outscale ou OVHcloud en bêta, Scaleway à venir ; credentials + inventory + `shared.yaml`) → simulations (`accounts/<id>/simulations/<name>/`).
 
 **Live** = `existing/` ou la simulation promue, orientée prod. **Draft** = variante parallèle, testable en local (Docker Compose ou kind), ne remplace rien tant qu’on ne fait pas `promote`.
 

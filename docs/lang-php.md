@@ -1,6 +1,6 @@
-# PHP sur Outscale
+# PHP sur un cloud souverain
 
-Laravel pour les produits SaaS, WordPress pour les sites et la publication, Symfony pour les applications d’entreprise : PHP reste partout. bige-ops le pose sur Outscale avec ses bases MySQL ou MariaDB en subnet privé et vérifie si tes routes Laravel et WordPress demandent une connexion.
+Laravel pour les produits SaaS, WordPress pour les sites et la publication, Symfony pour les applications d’entreprise : PHP reste partout. bige-ops le pose sur Outscale ou OVHcloud avec ses bases MySQL ou MariaDB en subnet privé et vérifie si tes routes Laravel et WordPress demandent une connexion.
 
 **En bref.** Runtime php dans bige-ops : API sur le port 8080, front sur le 80, 512 MiB par défaut. Côté failles : routes Laravel et WordPress accessibles sans connexion, HTML Blade affiché sans échappement, bibliothèques Composer (Packagist) comparées aux failles connues.
 
@@ -8,16 +8,18 @@ Laravel pour les produits SaaS, WordPress pour les sites et la publication, Symf
 
 - **Laravel** : Le framework PHP des équipes produit : Eloquent, files, Horizon, Sanctum. bige-ops repère les routes Route::get(), Route::match() et les groupes Route::prefix() ; ->middleware('auth') marque une route protégée (connexion exigée), et le HTML affiché sans échappement par Blade ({!! !!}) est transmis à l’audit approfondi. ([doc](https://laravel.com/docs) · [OpenCVE](https://app.opencve.io/cve/?vendor=laravel&product=framework))
 - **WordPress** : Le CMS le plus utilisé du web, et son écosystème d’extensions (WooCommerce en tête). bige-ops reconnaît un site WordPress à son wp-config.php et repère les routes de l’API REST déclarées par register_rest_route(). ([doc](https://developer.wordpress.org/) · [OpenCVE](https://app.opencve.io/cve/?vendor=wordpress&product=wordpress) · [OpenCVE](https://app.opencve.io/cve/?vendor=woocommerce&product=woocommerce))
-- **Symfony** : Les composants et le framework derrière une large part du PHP d’entreprise. Il se conteneurise et se déploie sur Outscale comme Laravel (PHP-FPM ou serveur web intégré à l’image) ; ses dépendances Composer sont comparées aux failles connues, comme les autres. ([doc](https://symfony.com/doc/current/index.html) · [OpenCVE](https://app.opencve.io/cve/?vendor=symfony&product=symfony))
+- **Symfony** : Les composants et le framework derrière une large part du PHP d’entreprise. Il se conteneurise et se déploie sur Outscale ou OVHcloud comme Laravel (PHP-FPM ou serveur web intégré à l’image) ; ses dépendances Composer sont comparées aux failles connues, comme les autres. ([doc](https://symfony.com/doc/current/index.html) · [OpenCVE](https://app.opencve.io/cve/?vendor=symfony&product=symfony))
 - **Composer et PHP-FPM** : Composer gère les paquets Packagist ; PHP-FPM sert l’application derrière nginx ou Apache dans l’image. bige-ops lit require et require-dev de chaque composer.json. ([doc](https://getcomposer.org/doc/) · [OpenCVE](https://app.opencve.io/cve/?vendor=php&product=php) · [OpenCVE](https://app.opencve.io/cve/?vendor=guzzlephp&product=guzzle))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Le runtime php de bige-ops construit ton image depuis le Dockerfile du dépôt (PHP-FPM, Apache ou FrankenPHP : c’est ton choix d’image) et l’expose sur le port 8080, avec un front sur le port 80 si tu en déclares un. Les workers (queues Laravel, Horizon, Symfony Messenger) partagent la VM app.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout php-app --name shop

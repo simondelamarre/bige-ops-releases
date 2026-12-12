@@ -27,6 +27,11 @@
 
     <h1 id="volumes-bsu-snapshots">Volumes BSU &amp; snapshots</h1>
     <p class="lead"><strong>BSU</strong> (Block Storage Unit) est le stockage bloc d’Outscale : un volume attaché à une VM de la même Subregion, qui survit à la VM si tu le décides. C’est là que vivent tes bases. Voici ce que bige-ops en pilote, et les chiffres Outscale qui comptent pour bien dimensionner.</p>
+
+    <div class="callout">
+      <strong>Chez OVHcloud et Scaleway.</strong>
+      Chez <strong>OVHcloud</strong>, les volumes Block Storage du Public Cloud tiennent ce rôle, en bêta dans bige-ops. Chez <strong>Scaleway</strong>, ce sera Block Storage, à venir. Types, plafonds et IOPS diffèrent d’un fournisseur à l’autre.
+    </div>
     <div class="callout">
       <strong>Principe court.</strong>
       Le disque racine porte le système. Les données qui doivent durer vont
@@ -194,7 +199,7 @@ flowchart LR
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

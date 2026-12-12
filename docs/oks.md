@@ -2,6 +2,8 @@
 
 OUTSCALE Kubernetes as a Service : control plane managé par Outscale, nodepools + Deployments. Réplicas = pods. Disponible en `eu-west-2` et `cloudgouv-eu-west-1`, activation sur demande au support Outscale. Kubernetes 1.32 à 1.36 ; bige-ops part sur **1.36** et `cp.mono.master` (test, sans HA) — pour la production, un control plane `cp.3.masters.small|medium|large`.
 
+**Chez OVHcloud et Scaleway.** Chez **OVHcloud**, l’équivalent est Managed Kubernetes Service : en bêta dans bige-ops, avec cluster, nodepools, kubeconfig et déploiement des apps, sans oks-cli. Chez **Scaleway**, c’est Kubernetes Kapsule, à venir.
+
 **App d’abord.** CLI = même moteur. Sous le capot : `oks-cli` + `kubectl`.
 
 **Scale :** `replicas`, HPA CPU, `memory_mb`, nodepools nombre/type — Visual + `generate`.

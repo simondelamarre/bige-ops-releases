@@ -67,7 +67,7 @@ flowchart TB
   S -->|nouvelle| B[Branche sim/nom]
   B -->|push configs| B
   B -->|promote| M[main = stack live]
-  M -->|deploy apps| D[Cloud Outscale]
+  M -->|deploy apps| D[Ton cloud]
   M -->|rollback snapshot| B2[État précédent + plan/apply]
       </pre>
       <figcaption>Convention : draft → sim/… · live et deploy → main.</figcaption>
@@ -141,7 +141,7 @@ flowchart TB
     <h2 id="deploy-via-l-app-sync-github">Deploy via l’app, sync GitHub</h2>
     <p>
       Le chemin nominal : tu valides dans l’app (Visual, Workspace, revue des
-      changements) → <strong>deploy / apply</strong> côté Outscale, et la
+      changements) → <strong>deploy / apply</strong> côté cloud (Outscale ou OVHcloud), et la
       config d’infrastructure est <strong>synchronisée sur ton repo
       GitHub</strong> (branches <code>sim/…</code> ou <code>main</code> selon
       le geste). Aucun backend bige-ops ne garde ton Git : c’est
@@ -165,7 +165,7 @@ flowchart TB
       convient plus : sur <strong>GitHub</strong>, reprends un commit ou une
       branche saine (<code>main</code> / <code>sim/…</code>), ramène la config
       dans la simulation et rejoue plan/apply. Repère : GitHub = la config
-      versionnée ; Outscale = l’effet dans le cloud après apply.
+      versionnée ; ton cloud = l’effet après apply.
     </p>
 
     <figure class="diagram">
@@ -174,7 +174,7 @@ sequenceDiagram
   participant Dev as Toi
   participant Sim as Simulation
   participant GH as GitHub main/sim
-  participant Cloud as Outscale
+  participant Cloud as Ton cloud
   Dev->>Sim: draft + push
   Sim->>GH: sim/feature
   Dev->>Sim: promote
@@ -271,7 +271,7 @@ sequenceDiagram
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

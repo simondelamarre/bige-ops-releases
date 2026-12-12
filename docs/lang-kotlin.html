@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kotlin sur Outscale : Ktor, Spring Boot Kotlin — bige-ops</title>
-  <meta name="description" content="Kotlin côté serveur sur Outscale avec bige-ops : Ktor, Spring Boot Kotlin, Gradle, PostgreSQL et Kafka sur OKS. Stack suivie sur OpenCVE." />
+  <title>Kotlin sur un cloud souverain : Ktor, Spring Boot Kotlin — bige-ops</title>
+  <meta name="description" content="Kotlin côté serveur sur un cloud souverain avec bige-ops : Ktor, Spring Boot Kotlin, Gradle, PostgreSQL et Kafka sur OKS. Stack suivie sur OpenCVE." />
   <link rel="canonical" href="https://bige.dev/lang-kotlin.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -12,23 +12,23 @@
   <meta property="og:site_name" content="bige-ops" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://bige.dev/lang-kotlin.html" />
-  <meta property="og:title" content="Kotlin sur Outscale : Ktor, Spring Boot Kotlin — bige-ops" />
-  <meta property="og:description" content="Kotlin côté serveur sur Outscale avec bige-ops : Ktor, Spring Boot Kotlin, Gradle, PostgreSQL et Kafka sur OKS. Stack suivie sur OpenCVE." />
+  <meta property="og:title" content="Kotlin sur un cloud souverain : Ktor, Spring Boot Kotlin — bige-ops" />
+  <meta property="og:description" content="Kotlin côté serveur sur un cloud souverain avec bige-ops : Ktor, Spring Boot Kotlin, Gradle, PostgreSQL et Kafka sur OKS. Stack suivie sur OpenCVE." />
   <meta property="og:image" content="https://bige.dev/screens/hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Kotlin sur Outscale : Ktor, Spring Boot Kotlin", "description": "Kotlin côté serveur sur Outscale avec bige-ops : Ktor, Spring Boot Kotlin, Gradle, PostgreSQL et Kafka sur OKS. Stack suivie sur OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-kotlin.html", "keywords": "Kotlin, Ktor, Spring Boot, coroutines, Gradle, JVM, PostgreSQL, Kafka, OKS, Outscale, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "Kotlin sur Outscale : Ktor, Spring Boot Kotlin", "item": "https://bige.dev/lang-kotlin.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Kotlin sur un cloud souverain : Ktor, Spring Boot Kotlin", "description": "Kotlin côté serveur sur un cloud souverain avec bige-ops : Ktor, Spring Boot Kotlin, Gradle, PostgreSQL et Kafka sur OKS. Stack suivie sur OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-kotlin.html", "keywords": "Kotlin, Ktor, Spring Boot, coroutines, Gradle, JVM, PostgreSQL, Kafka, OKS, Outscale, OVHcloud, Scaleway, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "Kotlin sur un cloud souverain : Ktor, Spring Boot Kotlin", "item": "https://bige.dev/lang-kotlin.html"}]}]}</script>
 <link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="stacks.html">Stacks &amp; langages</a> · <a href="documentation.html">Toute la doc</a></p>
 
-    <h1 id="kotlin-sur-outscale">Kotlin sur Outscale</h1>
+    <h1 id="kotlin-sur-outscale">Kotlin sur un cloud souverain</h1>
     <p class="lead">
-      Kotlin a gagné le serveur après Android : concision, null-safety, coroutines. Ktor pour des services légers, Spring Boot en Kotlin pour profiter de tout l’écosystème Spring. Sur Outscale, bige-ops les traite comme des services JVM.
+      Kotlin a gagné le serveur après Android : concision, null-safety, coroutines. Ktor pour des services légers, Spring Boot en Kotlin pour profiter de tout l’écosystème Spring. Sur Outscale ou OVHcloud, bige-ops les traite comme des services JVM.
     </p>
 
     <div class="callout">
@@ -48,7 +48,7 @@
     <p>Le build idiomatique d’un projet Kotlin (<code>build.gradle.kts</code>), qui produit un JAR exécutable pour l’image.</p>
     <p><a href="https://docs.gradle.org/current/userguide/userguide.html" target="_blank" rel="noopener noreferrer">documentation officielle</a> · <a href="https://app.opencve.io/cve/?vendor=gradle&amp;product=gradle" target="_blank" rel="noopener noreferrer">Gradle sur OpenCVE</a></p>
 
-    <h2 id="outscale">Faire tourner Kotlin sur Outscale avec bige-ops</h2>
+    <h2 id="outscale">Faire tourner Kotlin sur un cloud souverain avec bige-ops</h2>
 <p>Un service Kotlin se déclare en runtime <code>java</code> : 1 GiB et le port 8080 par défaut, ajustables par service (<code>memory_mb</code>, réplicas, HPA sur OKS). Ktor tient souvent dans 512 MiB.</p>
     <table>
       <tr><th>Topologie</th><th>Sur Outscale</th><th>Pour</th></tr>
@@ -56,6 +56,7 @@
       <tr><td><code>multi-vm</code></td><td>VM app en subnet public derrière un LBU, une VM privée par base (security groups au CIDR du Net), NAT pour la sortie</td><td>la production simple et lisible</td></tr>
       <tr><td><code>oks</code></td><td>cluster OKS (control plane managé + nodepools), un Deployment par service, Service LoadBalancer → LBU</td><td>le scale horizontal, les microservices, l’HPA</td></tr>
     </table>
+    <p><strong>Sur OVHcloud</strong>, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. <strong>Sur Scaleway</strong>, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. <a href="pourquoi-outscale.html">Comparer les trois clouds souverains</a>.</p>
     <pre>bige-ops add layout custom --runtime java --web none --worker \
   --db postgres --topology oks --lbu</pre>
     <p>Les pages Spring Boot et Quarkus ci-dessous donnent des architectures complètes, valables en Kotlin.</p>
@@ -163,7 +164,7 @@
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

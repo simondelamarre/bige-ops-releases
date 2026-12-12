@@ -1,6 +1,6 @@
-# OCaml sur Outscale
+# OCaml sur un cloud souverain
 
-OCaml allie typage fort, compilation native et excellentes performances : un choix solide pour des backends web sûrs et sobres. bige-ops déploie ton service OCaml sur Outscale comme un service custom construit depuis ton Dockerfile, avec ses bases en subnet privé.
+OCaml allie typage fort, compilation native et excellentes performances : un choix solide pour des backends web sûrs et sobres. bige-ops déploie ton service OCaml sur Outscale ou OVHcloud comme un service custom construit depuis ton Dockerfile, avec ses bases en subnet privé.
 
 **En bref.** Service custom dans bige-ops : image construite depuis ton Dockerfile (opam + dune), port et mémoire au choix. Topologies mono-VM, multi-VM ou OKS.
 
@@ -12,13 +12,15 @@ OCaml allie typage fort, compilation native et excellentes performances : un cho
 - **Caqti** : L’interface commune aux bases relationnelles : pilotes PostgreSQL (postgresql://), MariaDB (mariadb://) et SQLite, choisis par l’URI de connexion. ([doc](https://github.com/paurkedal/ocaml-caqti) · [OpenCVE](https://app.opencve.io/cve/?vendor=postgresql&product=postgresql) · [OpenCVE](https://app.opencve.io/cve/?vendor=mariadb&product=mariadb))
 - **opam et dune** : opam installe le compilateur et les paquets, dune construit le projet ; un Dockerfile multi-étapes part de l’image ocaml/opam et livre un binaire natif dans une image minimale. ([doc](https://opam.ocaml.org/) · [OpenCVE](https://app.opencve.io/cve/?vendor=ocaml&product=opam) · [OpenCVE](https://app.opencve.io/cve/?vendor=ocaml&product=ocaml))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Déclare ton service en kind: custom avec l’image construite depuis ton Dockerfile (ou un dépôt Git), son port et sa mémoire : un binaire natif OCaml se contente de peu. En multi-VM il partage la VM app ; sur OKS il devient un Deployment (une image est requise pour un pod).
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 # service_config (extrait)

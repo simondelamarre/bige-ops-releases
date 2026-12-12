@@ -1,6 +1,6 @@
-# Ruby on Rails sur Outscale
+# Ruby on Rails sur un cloud souverain
 
-Rails reste l’un des chemins les plus courts entre une idée et un produit en ligne. Sur Outscale, bige-ops pose Puma et Sidekiq sur la VM app, PostgreSQL et Redis en subnet privé et vérifie si tes routes Rails demandent une connexion.
+Rails reste l’un des chemins les plus courts entre une idée et un produit en ligne. Sur Outscale ou OVHcloud, bige-ops pose Puma et Sidekiq sur la VM app, PostgreSQL et Redis en subnet privé et vérifie si tes routes Rails demandent une connexion.
 
 **En bref.** Rails se déclare en runtime custom, construit depuis ton Dockerfile (port 3000 pour Puma). Côté failles : routes Rails (config/routes.rb) accessibles sans connexion, mots de passe ou clés écrits en clair dans le code.
 
@@ -11,13 +11,15 @@ Rails reste l’un des chemins les plus courts entre une idée et un produit en 
 - **Sidekiq** : Les jobs de fond sur Redis, l’autre moitié de presque toutes les apps Rails en production. ([doc](https://sidekiq.org/) · [OpenCVE](https://app.opencve.io/cve/?vendor=contribsys&product=sidekiq))
 - **Devise et Nokogiri** : Deux gems omniprésentes : l’authentification Devise et le parseur XML/HTML Nokogiri, à suivre de près. ([doc](https://github.com/heartcombo/devise) · [OpenCVE](https://app.opencve.io/cve/?vendor=plataformatec&product=devise) · [OpenCVE](https://app.opencve.io/cve/?vendor=nokogiri&product=nokogiri))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 bige-ops n’a pas besoin d’un preset Ruby : déclare api et worker en runtime custom, construits depuis ton Dockerfile (image ruby officielle, bundle exec puma d’un côté, bundle exec sidekiq de l’autre), avec RAILS_ENV=production et le port 3000.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 # service_config (extrait)

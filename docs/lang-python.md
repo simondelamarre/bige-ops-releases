@@ -1,6 +1,6 @@
-# Python sur Outscale
+# Python sur un cloud souverain
 
-Django pour les produits complets, FastAPI pour les API et l’IA, Flask pour aller vite : Python couvre le web comme la data. bige-ops le pose sur Outscale, des VMs aux GPU, et cherche les failles de ton code et de tes bibliothèques PyPI.
+Django pour les produits complets, FastAPI pour les API et l’IA, Flask pour aller vite : Python couvre le web comme la data. bige-ops le pose sur Outscale ou OVHcloud, des VMs aux GPU, et cherche les failles de ton code et de tes bibliothèques PyPI.
 
 **En bref.** Runtime python dans bige-ops : port 8000, 512 MiB par défaut, Gunicorn, Uvicorn ou serveur intégré selon ton Dockerfile. Côté failles : pages Django, FastAPI et Flask accessibles sans connexion, réglages risqués, bibliothèques PyPI épinglées comparées aux failles connues.
 
@@ -11,13 +11,15 @@ Django pour les produits complets, FastAPI pour les API et l’IA, Flask pour al
 - **Flask** : Le micro-framework sur Werkzeug et Jinja. bige-ops repère les routes @app.route() et les raccourcis @app.get() ; les appels eval (exécution de code construit avec des données externes) sont signalés, et le mode debug est transmis à l’audit approfondi. ([doc](https://flask.palletsprojects.com/) · [OpenCVE](https://app.opencve.io/cve/?vendor=palletsprojects&product=flask) · [OpenCVE](https://app.opencve.io/cve/?vendor=palletsprojects&product=werkzeug) · [OpenCVE](https://app.opencve.io/cve/?vendor=palletsprojects&product=jinja))
 - **Celery, Gunicorn, Uvicorn, SQLAlchemy** : Celery pour les tâches de fond (avec Redis comme broker), Gunicorn et Uvicorn comme serveurs, SQLAlchemy comme ORM hors Django. ([doc](https://docs.celeryq.dev/) · [OpenCVE](https://app.opencve.io/cve/?vendor=celeryproject&product=celery) · [OpenCVE](https://app.opencve.io/cve/?vendor=gunicorn&product=gunicorn) · [OpenCVE](https://app.opencve.io/cve/?vendor=encode&product=uvicorn) · [OpenCVE](https://app.opencve.io/cve/?vendor=sqlalchemy&product=sqlalchemy))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Le runtime python expose l’API sur le port 8000 (512 MiB). Le worker (Celery, RQ, Dramatiq) tourne sur la même VM app en multi-VM, ou dans son propre Deployment sur OKS. Pour l’inférence, une VM GPU Outscale se déclare à côté, dans la même simulation.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout python-app --name api

@@ -2,6 +2,8 @@
 
 MongoDB 8, Postgres pour le RAG, Cassandra, Elasticsearch : simples à démarrer sur Outscale, avec des images publiques officielles, ton compte et tes clés.
 
+**Chez OVHcloud et Scaleway.** Les mêmes images officielles tournent sur une VM ou un Kubernetes **OVHcloud**, en bêta, avec tes clés. **Scaleway** est à venir.
+
 | Base | Prêt aujourd’hui | Prochaine étape |
 |------|-------------|------------------|
 | MongoDB 8 | catalogue, replica set de 1, 3 ou 5 membres, backup OOS | arbitre et réglages avancés : ton exploitation |

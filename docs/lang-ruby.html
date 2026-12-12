@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ruby on Rails sur Outscale : Puma, Sidekiq, PostgreSQL — bige-ops</title>
-  <meta name="description" content="Ruby on Rails sur Outscale avec bige-ops : Puma, Sidekiq, PostgreSQL, Redis. Routes Rails et before_action détectés, stack suivie sur OpenCVE." />
+  <title>Ruby on Rails sur un cloud souverain : Puma, Sidekiq, PostgreSQL — bige-ops</title>
+  <meta name="description" content="Ruby on Rails sur un cloud souverain avec bige-ops : Puma, Sidekiq, PostgreSQL, Redis. Routes Rails et before_action détectés, stack suivie sur OpenCVE." />
   <link rel="canonical" href="https://bige.dev/lang-ruby.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -12,23 +12,23 @@
   <meta property="og:site_name" content="bige-ops" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://bige.dev/lang-ruby.html" />
-  <meta property="og:title" content="Ruby on Rails sur Outscale : Puma, Sidekiq, PostgreSQL — bige-ops" />
-  <meta property="og:description" content="Ruby on Rails sur Outscale avec bige-ops : Puma, Sidekiq, PostgreSQL, Redis. Routes Rails et before_action détectés, stack suivie sur OpenCVE." />
+  <meta property="og:title" content="Ruby on Rails sur un cloud souverain : Puma, Sidekiq, PostgreSQL — bige-ops" />
+  <meta property="og:description" content="Ruby on Rails sur un cloud souverain avec bige-ops : Puma, Sidekiq, PostgreSQL, Redis. Routes Rails et before_action détectés, stack suivie sur OpenCVE." />
   <meta property="og:image" content="https://bige.dev/screens/hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Ruby on Rails sur Outscale : Puma, Sidekiq, PostgreSQL", "description": "Ruby on Rails sur Outscale avec bige-ops : Puma, Sidekiq, PostgreSQL, Redis. Routes Rails et before_action détectés, stack suivie sur OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-ruby.html", "keywords": "Ruby, Ruby on Rails, Rails, Puma, Sidekiq, Devise, Rack, PostgreSQL, Redis, Outscale, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "Ruby on Rails sur Outscale : Puma, Sidekiq, PostgreSQL", "item": "https://bige.dev/lang-ruby.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Ruby on Rails sur un cloud souverain : Puma, Sidekiq, PostgreSQL", "description": "Ruby on Rails sur un cloud souverain avec bige-ops : Puma, Sidekiq, PostgreSQL, Redis. Routes Rails et before_action détectés, stack suivie sur OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-ruby.html", "keywords": "Ruby, Ruby on Rails, Rails, Puma, Sidekiq, Devise, Rack, PostgreSQL, Redis, Outscale, OVHcloud, Scaleway, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "Ruby on Rails sur un cloud souverain : Puma, Sidekiq, PostgreSQL", "item": "https://bige.dev/lang-ruby.html"}]}]}</script>
 <link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="stacks.html">Stacks &amp; langages</a> · <a href="documentation.html">Toute la doc</a></p>
 
-    <h1 id="ruby-on-rails-sur-outscale">Ruby on Rails sur Outscale</h1>
+    <h1 id="ruby-on-rails-sur-outscale">Ruby on Rails sur un cloud souverain</h1>
     <p class="lead">
-      Rails reste l’un des chemins les plus courts entre une idée et un produit en ligne. Sur Outscale, bige-ops pose Puma et Sidekiq sur la VM app, PostgreSQL et Redis en subnet privé et vérifie si tes routes Rails demandent une connexion.
+      Rails reste l’un des chemins les plus courts entre une idée et un produit en ligne. Sur Outscale ou OVHcloud, bige-ops pose Puma et Sidekiq sur la VM app, PostgreSQL et Redis en subnet privé et vérifie si tes routes Rails demandent une connexion.
     </p>
 
     <div class="callout">
@@ -51,7 +51,7 @@
     <p>Deux gems omniprésentes : l’authentification Devise et le parseur XML/HTML <a href="https://nokogiri.org/" target="_blank" rel="noopener noreferrer">Nokogiri</a>, à suivre de près.</p>
     <p><a href="https://github.com/heartcombo/devise" target="_blank" rel="noopener noreferrer">documentation officielle</a> · <a href="https://app.opencve.io/cve/?vendor=plataformatec&amp;product=devise" target="_blank" rel="noopener noreferrer">Devise sur OpenCVE</a> · <a href="https://app.opencve.io/cve/?vendor=nokogiri&amp;product=nokogiri" target="_blank" rel="noopener noreferrer">Nokogiri sur OpenCVE</a></p>
 
-    <h2 id="outscale">Faire tourner Ruby sur Outscale avec bige-ops</h2>
+    <h2 id="outscale">Faire tourner Ruby sur un cloud souverain avec bige-ops</h2>
 <p>bige-ops n’a pas besoin d’un preset Ruby : déclare <code>api</code> et <code>worker</code> en runtime <code>custom</code>, construits depuis ton Dockerfile (image <code>ruby</code> officielle, <code>bundle exec puma</code> d’un côté, <code>bundle exec sidekiq</code> de l’autre), avec <code>RAILS_ENV=production</code> et le port 3000.</p>
     <table>
       <tr><th>Topologie</th><th>Sur Outscale</th><th>Pour</th></tr>
@@ -59,6 +59,7 @@
       <tr><td><code>multi-vm</code></td><td>VM app en subnet public derrière un LBU, une VM privée par base (security groups au CIDR du Net), NAT pour la sortie</td><td>la production simple et lisible</td></tr>
       <tr><td><code>oks</code></td><td>cluster OKS (control plane managé + nodepools), un Deployment par service, Service LoadBalancer → LBU</td><td>le scale horizontal, les microservices, l’HPA</td></tr>
     </table>
+    <p><strong>Sur OVHcloud</strong>, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. <strong>Sur Scaleway</strong>, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. <a href="pourquoi-outscale.html">Comparer les trois clouds souverains</a>.</p>
     <pre># service_config (extrait)
 api:
   runtime: custom
@@ -179,7 +180,7 @@ worker:
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

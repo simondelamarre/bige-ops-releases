@@ -27,6 +27,11 @@
 
     <h1 id="omi-les-images">OMI · les images</h1>
     <p class="lead">Une <strong>OMI</strong> (OUTSCALE Machine Image) est le modèle qui sert à démarrer une VM : un système, et parfois des logiciels et des volumes préconfigurés. bige-ops part des <strong>OMI officielles</strong> Outscale, maintenues à jour par Outscale, et te laisse en imposer une autre.</p>
+
+    <div class="callout">
+      <strong>Chez OVHcloud et Scaleway.</strong>
+      Chez <strong>OVHcloud</strong>, en bêta, les VMs démarrent depuis les images Public Cloud de la région. Chez <strong>Scaleway</strong>, ce seront les images d’Instances, à venir.
+    </div>
     <h2 id="comment-l-image-est-choisie">Comment l’image est choisie</h2>
     <ul>
       <li>Par défaut, bige-ops interroge ton compte (<code>ReadImages</code>, images publiées par Outscale) et retient l’OMI officielle la plus récente en <strong>Ubuntu 24.04</strong>, sinon en <strong>Ubuntu 22.04</strong>.</li>
@@ -121,7 +126,7 @@
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

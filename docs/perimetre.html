@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Périmètre — bige-ops</title>
-  <meta name="description" content="Le périmètre de bige-ops sur Outscale : simuler, tester en local, déployer sur ton compte, migrer tes données, analyser tes failles. Ensuite, tu pilotes l’exploitation." />
+  <meta name="description" content="Le périmètre de bige-ops sur ton cloud souverain (Outscale, OVHcloud, Scaleway) : simuler, tester en local, déployer sur ton compte, migrer tes données, analyser tes failles. Ensuite, tu pilotes l’exploitation." />
   <link rel="canonical" href="https://bige.dev/perimetre.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -13,14 +13,14 @@
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://bige.dev/perimetre.html" />
   <meta property="og:title" content="Périmètre — bige-ops" />
-  <meta property="og:description" content="Le périmètre de bige-ops sur Outscale : simuler, tester en local, déployer sur ton compte, migrer tes données, analyser tes failles. Ensuite, tu pilotes l’exploitation." />
+  <meta property="og:description" content="Le périmètre de bige-ops sur ton cloud souverain (Outscale, OVHcloud, Scaleway) : simuler, tester en local, déployer sur ton compte, migrer tes données, analyser tes failles. Ensuite, tu pilotes l’exploitation." />
   <meta property="og:image" content="https://bige.dev/screens/hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-<link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Périmètre — bige-ops","description":"Le périmètre de bige-ops sur Outscale : simuler, tester en local, déployer sur ton compte, migrer tes données, analyser tes failles. Ensuite, tu pilotes l’exploitation.","url":"https://bige.dev/perimetre.html","isPartOf":{"@type":"WebSite","name":"bige-ops","url":"https://bige.dev/"}}</script></head>
+<link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Périmètre — bige-ops","description":"Le périmètre de bige-ops sur ton cloud souverain (Outscale, OVHcloud, Scaleway) : simuler, tester en local, déployer sur ton compte, migrer tes données, analyser tes failles. Ensuite, tu pilotes l’exploitation.","url":"https://bige.dev/perimetre.html","isPartOf":{"@type":"WebSite","name":"bige-ops","url":"https://bige.dev/"}}</script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a></p>
@@ -28,7 +28,7 @@
     <h1 id="le-perimetre-de-bige-ops">Le périmètre de bige-ops</h1>
     <p class="lead">
       Simple comme un PaaS ou un BaaS, flexible pour ton IaaS : bige-ops simule ta stack,
-      la teste en local, la déploie sur <strong>ton</strong> compte Outscale,
+      la teste en local, la déploie sur <strong>ton</strong> compte cloud (Outscale ou OVHcloud en bêta, Scaleway à venir),
       migre tes données et analyse tes failles. Il pose une stack propre sur
       ton compte ; l’exploitation au quotidien reste entre tes mains.
     </p>
@@ -50,15 +50,16 @@ flowchart LR
     <div class="callout">
       <strong>Après le déploiement, c’est ton exploitation.</strong>
       Capacité, incidents, durcissement et montée en charge se pilotent de
-      ton côté, avec les services Outscale et ton équipe. bige-ops installe
+      ton côté, avec les services de ton fournisseur et ton équipe. bige-ops installe
       les sauvegardes planifiées de tes bases et te donne le dump, la
       restauration et la migration ; tester une restauration reste ton geste.
     </div>
 
     <div class="callout">
-      <strong>Estimation et offre Outscale.</strong>
-      L’estimation repose sur le catalogue public Outscale ; ton devis, tes
-      remises négociées et les conditions de ton compte viennent d’Outscale. bige-ops intègre les
+      <strong>Estimation et offre de ton fournisseur.</strong>
+      L’estimation repose sur le catalogue public d’Outscale ou d’OVHcloud ;
+      celui de Scaleway arrivera avec son intégration. Ton devis, tes remises
+      négociées et les conditions de ton compte viennent de ton fournisseur. bige-ops intègre les
       nouveautés de l’offre au fil des versions — une suggestion se dépose sur
       <a href="https://github.com/simondelamarre/bige-ops-releases/issues">GitHub</a>.
       Détail : <a href="savoir.html">ce que bige-ops sait</a>.
@@ -67,8 +68,8 @@ flowchart LR
     <h2 id="deux-couches">Deux couches</h2>
     <p>
       D’un côté la <strong>simulation</strong> (layout, estimation au
-      catalogue public, tests en local) : tu explores sans engagement. De l’autre le <strong>compte
-      Outscale</strong> : inventaire, plan, apply, avec tes credentials. Le
+      catalogue public, tests en local) : tu explores sans engagement. De l’autre ton <strong>compte
+      cloud</strong> : inventaire, plan, apply, avec tes credentials. Le
       passage de l’une à l’autre est toujours volontaire.
     </p>
 
@@ -81,7 +82,7 @@ flowchart TB
   end
   subgraph you [Ton exploitation]
     R[Run · scale · DBA · SRE]
-    N[Devis et compte Outscale]
+    N[Devis et compte cloud]
   end
   S --> G
   G -->|apply| R
@@ -102,7 +103,7 @@ flowchart TB
     <h2 id="ce-qui-reste-de-ton-cote">Ce qui reste de ton côté</h2>
     <p>
       Les choix d’architecture et de dimensionnement, l’exploitation de la
-      montée en charge, la relation commerciale avec Outscale, la gestion de
+      montée en charge, la relation commerciale avec ton fournisseur cloud, la gestion de
       secrets à l’échelle d’une équipe, et l’expertise kubectl ou Terraform
       avancée. Tu relis, tu appliques, tu pilotes le run.
     </p>
@@ -166,7 +167,7 @@ flowchart TB
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

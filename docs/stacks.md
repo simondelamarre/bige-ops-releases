@@ -1,6 +1,6 @@
-# Stacks et langages sur Outscale
+# Stacks et langages sur un cloud souverain
 
-Les architectures que les équipes font vraiment tourner, posées sur Outscale par bige-ops : architecture, versions à épingler, exposition, failles connues suivies avec OpenCVE et commandes pour reproduire chaque stack.
+Les architectures que les équipes font vraiment tourner, posées par bige-ops sur un cloud souverain et français (Outscale ou OVHcloud en bêta, Scaleway à venir) : architecture, versions à épingler, exposition, failles connues suivies avec OpenCVE et commandes pour reproduire chaque stack.
 
 ## Startups
 

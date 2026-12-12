@@ -4,12 +4,28 @@ Une API Express, MongoDB pour la souplesse du document, Redis et BullMQ pour les
 
 **En bref.** Topologie oks : control plane cp.mono.master, nodepool de 3 nœuds tinav6.c4r8p2, Kubernetes 1.34. Deployments api, web, worker BullMQ, MongoDB et Redis ; backups MongoDB vers OOS. Les Services api et web créent chacun leur LBU.
 
-## Pourquoi cette stack tourne bien sur Outscale
+## Sur un cloud souverain français
+
+Cet exemple est chiffré sur **Outscale**. bige-ops compose la même stack pour **OVHcloud**, en bêta ; **Scaleway** est à venir. Trois opérateurs français : tu choisis le tien au moment de déployer. [Comparer les trois clouds](https://bige.dev/pourquoi-outscale.html)
+
+### Outscale, le cloud de cet exemple
 
 - **Kubernetes managé, rien qu’à toi** : OKS te donne un cluster dédié, avec son control plane isolé et sans partage de ressources. Tu déploies tes services, Outscale opère le cluster. [OKS](https://docs.outscale.com/fr/userguide/%C3%80-propos-d-OKS.html)
 - **Des bases rapides et stables** : Les volumes io1 garantissent jusqu’à 13 000 IOPS par volume : tes requêtes gardent des temps de réponse réguliers, même sous charge. [Volumes](https://docs.outscale.com/en/userguide/About-Volumes.html)
 - **Un réseau privé et des sauvegardes sûres** : Tes bases restent dans le réseau privé de ton projet, jamais exposées à Internet. Les sauvegardes partent vers l’Object Storage, compatible S3 et répliqué entre plusieurs zones.
-- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Pourquoi Outscale](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Comparer les clouds](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+
+### OVHcloud, en bêta
+
+- **La même architecture** : instances Public Cloud, réseau privé avec passerelle, Load Balancer, Object Storage compatible S3 ou Managed Kubernetes. La recette sur un compte réel reste à faire.
+- **Une estimation sur la grille publique** : bige-ops chiffre la simulation sur le catalogue Public Cloud d’OVHcloud, ligne par ligne.
+- **Prêt pour les clients exigeants** : instances Public Cloud, Managed Kubernetes et Object Storage certifiés HDS ; Bare Metal Pod qualifié SecNumCloud 3.2. [Certification HDS](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification)
+
+### Scaleway, à venir
+
+- **Les mêmes briques** : Instances, Block Storage, Load Balancer, Object Storage compatible S3 et Kubernetes Kapsule.
+- **Une intégration à venir** : la simulation et le test en local fonctionnent déjà sans cloud ; le déploiement et l’estimation Scaleway arriveront avec l’intégration.
+- **Prêt pour les clients exigeants** : certifié HDS, qualification SecNumCloud en cours. [SecNumCloud chez Scaleway](https://www.scaleway.com/fr/security-and-compliance/secnumcloud/)
 
 ## Architecture
 
@@ -23,7 +39,7 @@ OKS (cp.mono.master, Kubernetes 1.34), nodepool 3 × tinav6.c4r8p2 ; Deployments
 | OKS control plane — cp.mono.master | control plane OKS (1 master) |
 | Nodepool default — tinav6.c4r8p2 × 3 | 3 nœuds : 12 vCPU, 24 GiB, disques inclus |
 
-L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation.
+L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation ; sur OVHcloud, elle part du catalogue Public Cloud.
 
 Les Services api et web créent chacun un LBU, en plus des lignes ci-dessus. Variante production : control plane haute disponibilité cp.3.masters.small, recommandé par Outscale pour la production.
 
@@ -82,14 +98,14 @@ Avec ta clé OpenCVE, chaque composant reconnu (image, paquet installé) est rap
 | Node.js | [Node.js](https://app.opencve.io/cve/?vendor=nodejs&product=node.js) | reconnu depuis l’image de base de ton Dockerfile (FROM node), à la lecture de tes dépôts |
 | Express | [Express](https://app.opencve.io/cve/?vendor=openjsf&product=express) | fiche de référence (pas encore reconnu automatiquement) ; version npm vérifiée dans OSV |
 
-Sur ton poste, sans clé ni IA (mode direct) : routes Express (et Fastify, Koa, Hono si tu les mélanges) et connexion exigée ou non, erreurs classiques dans le code, dépendances npm (Express, Mongoose, BullMQ…) vérifiées dans OSV. Détail : Node.js sur Outscale.
+Sur ton poste, sans clé ni IA (mode direct) : routes Express (et Fastify, Koa, Hono si tu les mélanges) et connexion exigée ou non, erreurs classiques dans le code, dépendances npm (Express, Mongoose, BullMQ…) vérifiées dans OSV. Détail : Node.js sur un cloud souverain.
 
 Audit approfondi (bige-ops advanced, ta propre clé d’IA) : relit les pistes repérées, confirme les vraies failles, écarte les fausses alertes et classe chacune par type de faille, selon le catalogue de référence (CWE), avec son urgence et un ticket GitHub prêt à ouvrir.
 
 ## Avant le deploy
 
 - `validate` (image requise pour un pod, HTTPS via `expose.tls`)
-- `preflight` : clés Outscale, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
+- `preflight` : clés du fournisseur cloud, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
 - `plan` : Terraform + specs OKS, risques de perte de données ; buckets OOS protégés
 - Vulnérabilités : failles connues des composants (OpenCVE) classées selon leur exposition, `latest` signalé, dépôts relus sur ton poste, sans clé ni IA
 

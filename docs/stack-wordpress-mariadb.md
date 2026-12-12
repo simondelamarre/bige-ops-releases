@@ -1,14 +1,30 @@
-# WordPress + MariaDB sur Outscale
+# WordPress + MariaDB sur un cloud souverain
 
-Un site WordPress sérieux mérite mieux qu’une machine unique où tout est exposé. bige-ops pose WordPress sur Outscale derrière un LBU HTTPS, MariaDB en subnet privé, sauvegardes dans OOS.
+Un site WordPress sérieux mérite mieux qu’une machine unique où tout est exposé. bige-ops pose WordPress sur Outscale ou OVHcloud derrière un LBU HTTPS, MariaDB en subnet privé, sauvegardes dans OOS.
 
 **En bref.** Topologie multi-vm : VM app tinav6.c2r4p2 (WordPress, image construite depuis wordpress:7.1-php8.3-apache) derrière un LBU, MariaDB 11.4 sur VM privée tinav6.c2r4p2, backups OOS, NAT.
 
-## Pourquoi cette stack tourne bien sur Outscale
+## Sur un cloud souverain français
+
+Cet exemple est chiffré sur **Outscale**. bige-ops compose la même stack pour **OVHcloud**, en bêta ; **Scaleway** est à venir. Trois opérateurs français : tu choisis le tien au moment de déployer. [Comparer les trois clouds](https://bige.dev/pourquoi-outscale.html)
+
+### Outscale, le cloud de cet exemple
 
 - **Des bases rapides et stables** : Les volumes io1 garantissent jusqu’à 13 000 IOPS par volume : tes requêtes gardent des temps de réponse réguliers, même sous charge. [Volumes](https://docs.outscale.com/en/userguide/About-Volumes.html)
 - **Un réseau privé et des sauvegardes sûres** : Tes bases restent dans le réseau privé de ton projet, jamais exposées à Internet. Les sauvegardes partent vers l’Object Storage, compatible S3 et répliqué entre plusieurs zones.
-- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Pourquoi Outscale](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Comparer les clouds](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+
+### OVHcloud, en bêta
+
+- **La même architecture** : instances Public Cloud, réseau privé avec passerelle, Load Balancer, Object Storage compatible S3 ou Managed Kubernetes. La recette sur un compte réel reste à faire.
+- **Une estimation sur la grille publique** : bige-ops chiffre la simulation sur le catalogue Public Cloud d’OVHcloud, ligne par ligne.
+- **Prêt pour les clients exigeants** : instances Public Cloud, Managed Kubernetes et Object Storage certifiés HDS ; Bare Metal Pod qualifié SecNumCloud 3.2. [Certification HDS](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification)
+
+### Scaleway, à venir
+
+- **Les mêmes briques** : Instances, Block Storage, Load Balancer, Object Storage compatible S3 et Kubernetes Kapsule.
+- **Une intégration à venir** : la simulation et le test en local fonctionnent déjà sans cloud ; le déploiement et l’estimation Scaleway arriveront avec l’intégration.
+- **Prêt pour les clients exigeants** : certifié HDS, qualification SecNumCloud en cours. [SecNumCloud chez Scaleway](https://www.scaleway.com/fr/security-and-compliance/secnumcloud/)
 
 ## Architecture
 
@@ -26,7 +42,7 @@ VM app tinav6.c2r4p2 (WordPress 7.1, PHP 8.3) derrière LBU ; MariaDB 11.4 LTS (
 | EIP VM app-app (attachée) | IP publique de la VM app |
 | EIP NAT (attachée supplémentaire) | IP publique du NAT |
 
-L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation.
+L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation ; sur OVHcloud, elle part du catalogue Public Cloud.
 
 
 
@@ -88,14 +104,14 @@ Avec ta clé OpenCVE, chaque composant reconnu (image, paquet installé) est rap
 | WordPress, WooCommerce | [WordPress](https://app.opencve.io/cve/?vendor=wordpress&product=wordpress) · [WooCommerce](https://app.opencve.io/cve/?vendor=woocommerce&product=woocommerce) | fiche de référence (pas encore reconnu automatiquement) |
 | PHP | [PHP](https://app.opencve.io/cve/?vendor=php&product=php) | fiche de référence (pas encore reconnu automatiquement) |
 
-Sur ton poste, sans clé ni IA (mode direct) : site reconnu à son wp-config.php, routes de l’API REST (register_rest_route), mots de passe ou clés écrits en clair dans le code, exécution de commandes construites avec des données externes, paquets Composer (s’il y en a) vérifiés dans OSV. Détail : PHP sur Outscale.
+Sur ton poste, sans clé ni IA (mode direct) : site reconnu à son wp-config.php, routes de l’API REST (register_rest_route), mots de passe ou clés écrits en clair dans le code, exécution de commandes construites avec des données externes, paquets Composer (s’il y en a) vérifiés dans OSV. Détail : PHP sur un cloud souverain.
 
 Audit approfondi (bige-ops advanced, ta propre clé d’IA) : relit les pistes repérées, confirme les vraies failles, écarte les fausses alertes et classe chacune par type de faille, selon le catalogue de référence (CWE), avec son urgence et un ticket GitHub prêt à ouvrir.
 
 ## Avant le deploy
 
 - `validate` (services custom, HTTPS sans ORN EIM refusé, rappel NAT pour les VMs privées)
-- `preflight` : clés Outscale, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
+- `preflight` : clés du fournisseur cloud, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
 - `plan` : Terraform, risques de perte de données ; buckets OOS protégés
 - Vulnérabilités : failles connues des composants (OpenCVE) classées selon leur exposition, `latest` signalé, dépôts relus sur ton poste, sans clé ni IA
 

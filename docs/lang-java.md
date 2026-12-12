@@ -1,6 +1,6 @@
-# Java sur Outscale
+# Java sur un cloud souverain
 
-Java fait tourner l’essentiel des systèmes d’information des grandes entreprises, et une bonne part des plateformes des scale-ups. Spring Boot en microservices sur Kubernetes, Quarkus natif, Jakarta EE sur serveur d’applications : bige-ops pose chacun sur Outscale, sur OKS ou en multi-VM, avec PostgreSQL, Kafka ou Keycloak.
+Java fait tourner l’essentiel des systèmes d’information des grandes entreprises, et une bonne part des plateformes des scale-ups. Spring Boot en microservices sur Kubernetes, Quarkus natif, Jakarta EE sur serveur d’applications : bige-ops pose chacun sur Outscale ou OVHcloud, sur OKS ou en multi-VM, avec PostgreSQL, Kafka ou Keycloak.
 
 **En bref.** Runtime java dans bige-ops : port 8080, 1 GiB par service par défaut, SPRING_PROFILES_ACTIVE=prod. Layout prêt à l’emploi : java-spring (Spring Boot + SPA, PostgreSQL, Redis, LBU). Kafka, Keycloak ou OpenSearch se déclarent en services custom ou en VMs dédiées.
 
@@ -15,13 +15,15 @@ Java fait tourner l’essentiel des systèmes d’information des grandes entrep
 - **Hibernate et JPA** : L’ORM de référence, implémentation de Jakarta Persistence (JPA), utilisé par Spring Data JPA, Quarkus Panache et les serveurs Jakarta EE. Côté dépendances, jackson-databind et Log4j sont deux bibliothèques à suivre de près. ([doc](https://hibernate.org/orm/) · [OpenCVE](https://app.opencve.io/cve/?vendor=hibernate&product=hibernate_orm) · [OpenCVE](https://app.opencve.io/cve/?vendor=fasterxml&product=jackson-databind) · [OpenCVE](https://app.opencve.io/cve/?vendor=apache&product=log4j))
 - **Maven et Gradle** : Les deux outils de build de la JVM ; Gradle domine chez Android et Kotlin, Maven reste très présent en entreprise. Un build multi-étapes produit un JAR exécutable dans une image JRE légère. ([doc](https://maven.apache.org/) · [OpenCVE](https://app.opencve.io/cve/?vendor=apache&product=maven) · [OpenCVE](https://app.opencve.io/cve/?vendor=gradle&product=gradle))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Le runtime java de bige-ops réserve 1 GiB et le port 8080 par service, avec SPRING_PROFILES_ACTIVE=prod. Ton Dockerfile part d’une image JRE (par exemple eclipse-temurin:25-jre) ; sur OKS, chaque microservice devient un Deployment avec ses réplicas, sa mémoire et son HPA sur le CPU. Les middlewares sans preset (Kafka, Keycloak, OpenSearch) se déclarent en services custom avec leur image officielle, ou en VMs privées dédiées.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout java-spring --name platform

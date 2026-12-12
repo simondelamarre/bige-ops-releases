@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Projets, simulations &amp; promote — bige-ops</title>
-  <meta name="description" content="Workspace, compte Outscale, simulations live et draft : promote, snapshot, rollback, diff config, et test en local d’un brouillon." />
+  <meta name="description" content="Workspace, compte cloud, simulations live et draft : promote, snapshot, rollback, diff config, et test en local d’un brouillon." />
   <link rel="canonical" href="https://bige.dev/simulations.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-<link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script><meta property="og:title" content="Projets, simulations &amp; promote — bige-ops"><meta property="og:description" content="Workspace, compte Outscale, simulations live et draft : promote, snapshot, rollback, diff config, et test en local d’un brouillon."><meta property="og:url" content="https://bige.dev/simulations.html"><meta property="og:type" content="website"><meta property="og:image" content="https://bige.dev/screens/site-simule.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Projets, simulations & promote — bige-ops","description":"Workspace, compte Outscale, simulations live et draft : promote, snapshot, rollback, diff config, et test en local d’un brouillon.","url":"https://bige.dev/simulations.html","isPartOf":{"@type":"WebSite","name":"bige-ops","url":"https://bige.dev/"}}</script></head>
+<link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script><meta property="og:title" content="Projets, simulations &amp; promote — bige-ops"><meta property="og:description" content="Workspace, compte cloud, simulations live et draft : promote, snapshot, rollback, diff config, et test en local d’un brouillon."><meta property="og:url" content="https://bige.dev/simulations.html"><meta property="og:type" content="website"><meta property="og:image" content="https://bige.dev/screens/site-simule.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Projets, simulations & promote — bige-ops","description":"Workspace, compte cloud, simulations live et draft : promote, snapshot, rollback, diff config, et test en local d’un brouillon.","url":"https://bige.dev/simulations.html","isPartOf":{"@type":"WebSite","name":"bige-ops","url":"https://bige.dev/"}}</script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="perimetre.html">Périmètre</a></p>
@@ -20,7 +20,7 @@
     <h1 id="projets-simulations-promote">Projets, simulations &amp; promote</h1>
     <p class="lead">
       Tout est local et hiérarchique : un <strong>workspace</strong> sur
-      ton poste, des <strong>comptes</strong> Outscale dedans, des
+      ton poste, des <strong>comptes</strong> cloud dedans (Outscale ou OVHcloud en bêta, Scaleway à venir), des
       <strong>simulations</strong> dans chaque compte. Une simulation est
       live, les autres sont des brouillons — jusqu’au <code>promote</code>.
     </p>
@@ -29,7 +29,7 @@
     <figure class="diagram">
       <pre class="mermaid">
 flowchart TB
-  W[Workspace sur ton poste] --> A[Compte = un compte Outscale]
+  W[Workspace sur ton poste] --> A[Compte = un compte cloud]
   A --> C[credentials et inventory et shared.yaml]
   A --> S1[Simulation live]
   A --> S2[Simulation draft]
@@ -132,7 +132,7 @@ bige-ops simulation promote --push-main</pre>
     <div class="callout callout-warn">
       <strong>Rollback de la config ≠ rollback du cloud.</strong>
       Un rollback remet tes fichiers YAML dans un état antérieur. Il ne
-      touche <strong>rien</strong> sur Outscale. Revenir en arrière côté
+      touche <strong>rien</strong> dans ton cloud. Revenir en arrière côté
       infrastructure veut dire re-<code>plan</code> puis re-<code>apply</code>,
       et parfois un destroy — avec les risques de
       <strong>perte de données</strong> que cela implique. Le rollback Git
@@ -142,7 +142,7 @@ bige-ops simulation promote --push-main</pre>
     <h2 id="bon-a-savoir">Bon à savoir</h2>
     <ul>
       <li>
-        L’état de vérité du cloud, c’est le compte Outscale et le state
+        L’état de vérité du cloud, c’est ton compte cloud et le state
         Terraform ; les simulations versionnent la configuration.
       </li>
       <li>
@@ -219,7 +219,7 @@ bige-ops simulation promote --push-main</pre>
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

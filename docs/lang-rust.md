@@ -1,6 +1,6 @@
-# Rust sur Outscale
+# Rust sur un cloud souverain
 
-Rust apporte la performance du natif et la sûreté mémoire : idéal pour les API à fort trafic, les proxies et les services de traitement. Un binaire Rust tient dans quelques mégaoctets et quelques centaines de MiB de RAM : bige-ops le dimensionne au plus juste sur Outscale.
+Rust apporte la performance du natif et la sûreté mémoire : idéal pour les API à fort trafic, les proxies et les services de traitement. Un binaire Rust tient dans quelques mégaoctets et quelques centaines de MiB de RAM : bige-ops le dimensionne au plus juste sur Outscale ou OVHcloud.
 
 **En bref.** Preset de service rust dans bige-ops : port 8080, 256 MiB, binaire release dans ton image.
 
@@ -10,13 +10,15 @@ Rust apporte la performance du natif et la sûreté mémoire : idéal pour les A
 - **Actix Web** : Un framework mature et parmi les plus rapides, avec son propre runtime d’acteurs au-dessus de Tokio. ([doc](https://actix.rs/) · [OpenCVE](https://app.opencve.io/cve/?vendor=actix&product=actix-web))
 - **Tokio, SQLx et Cargo** : Tokio pour l’asynchrone, SQLx pour PostgreSQL vérifié à la compilation, Cargo pour le build ; RustSec recense les avis de sécurité des crates. ([doc](https://tokio.rs/) · [OpenCVE](https://app.opencve.io/cve/?vendor=rust-lang&product=cargo) · [OpenCVE](https://app.opencve.io/cve/?vendor=rust-lang&product=rust))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Déclare tes services avec le runtime rust : 256 MiB et le port 8080 par défaut. Un build multi-étapes (cargo build --release puis une image distroless) donne une image minimale ; une VM tinav6.c2r4p2 porte une API Rust très chargée.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 # service_config (extrait)

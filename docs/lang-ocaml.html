@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OCaml sur Outscale : Dream, Opium, Ocsigen — bige-ops</title>
-  <meta name="description" content="OCaml sur Outscale avec bige-ops : Dream, Opium, Ocsigen / Eliom, Caqti pour PostgreSQL et MariaDB, opam et dune. Service custom, CVE OpenCVE." />
+  <title>OCaml sur un cloud souverain : Dream, Opium, Ocsigen — bige-ops</title>
+  <meta name="description" content="OCaml sur un cloud souverain avec bige-ops : Dream, Opium, Ocsigen / Eliom, Caqti pour PostgreSQL et MariaDB, opam et dune. Service custom, CVE OpenCVE." />
   <link rel="canonical" href="https://bige.dev/lang-ocaml.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -12,23 +12,23 @@
   <meta property="og:site_name" content="bige-ops" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://bige.dev/lang-ocaml.html" />
-  <meta property="og:title" content="OCaml sur Outscale : Dream, Opium, Ocsigen — bige-ops" />
-  <meta property="og:description" content="OCaml sur Outscale avec bige-ops : Dream, Opium, Ocsigen / Eliom, Caqti pour PostgreSQL et MariaDB, opam et dune. Service custom, CVE OpenCVE." />
+  <meta property="og:title" content="OCaml sur un cloud souverain : Dream, Opium, Ocsigen — bige-ops" />
+  <meta property="og:description" content="OCaml sur un cloud souverain avec bige-ops : Dream, Opium, Ocsigen / Eliom, Caqti pour PostgreSQL et MariaDB, opam et dune. Service custom, CVE OpenCVE." />
   <meta property="og:image" content="https://bige.dev/screens/hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "OCaml sur Outscale : Dream, Opium, Ocsigen", "description": "OCaml sur Outscale avec bige-ops : Dream, Opium, Ocsigen / Eliom, Caqti pour PostgreSQL et MariaDB, opam et dune. Service custom, CVE OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-ocaml.html", "keywords": "OCaml, Dream, Opium, Ocsigen, Eliom, Caqti, opam, dune, PostgreSQL, MariaDB, Outscale, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "OCaml sur Outscale : Dream, Opium, Ocsigen", "item": "https://bige.dev/lang-ocaml.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "OCaml sur un cloud souverain : Dream, Opium, Ocsigen", "description": "OCaml sur un cloud souverain avec bige-ops : Dream, Opium, Ocsigen / Eliom, Caqti pour PostgreSQL et MariaDB, opam et dune. Service custom, CVE OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-ocaml.html", "keywords": "OCaml, Dream, Opium, Ocsigen, Eliom, Caqti, opam, dune, PostgreSQL, MariaDB, Outscale, OVHcloud, Scaleway, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "OCaml sur un cloud souverain : Dream, Opium, Ocsigen", "item": "https://bige.dev/lang-ocaml.html"}]}]}</script>
 <link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="stacks.html">Stacks &amp; langages</a> · <a href="documentation.html">Toute la doc</a></p>
 
-    <h1 id="ocaml-sur-outscale">OCaml sur Outscale</h1>
+    <h1 id="ocaml-sur-outscale">OCaml sur un cloud souverain</h1>
     <p class="lead">
-      OCaml allie typage fort, compilation native et excellentes performances : un choix solide pour des backends web sûrs et sobres. bige-ops déploie ton service OCaml sur Outscale comme un service custom construit depuis ton Dockerfile, avec ses bases en subnet privé.
+      OCaml allie typage fort, compilation native et excellentes performances : un choix solide pour des backends web sûrs et sobres. bige-ops déploie ton service OCaml sur Outscale ou OVHcloud comme un service custom construit depuis ton Dockerfile, avec ses bases en subnet privé.
     </p>
 
     <div class="callout">
@@ -54,7 +54,7 @@
     <p>opam installe le compilateur et les paquets, <a href="https://dune.build/" target="_blank" rel="noopener noreferrer">dune</a> construit le projet ; un Dockerfile multi-étapes part de l’image <a href="https://hub.docker.com/r/ocaml/opam" target="_blank" rel="noopener noreferrer">ocaml/opam</a> et livre un binaire natif dans une image minimale.</p>
     <p><a href="https://opam.ocaml.org/" target="_blank" rel="noopener noreferrer">documentation officielle</a> · <a href="https://app.opencve.io/cve/?vendor=ocaml&amp;product=opam" target="_blank" rel="noopener noreferrer">opam sur OpenCVE</a> · <a href="https://app.opencve.io/cve/?vendor=ocaml&amp;product=ocaml" target="_blank" rel="noopener noreferrer">OCaml sur OpenCVE</a></p>
 
-    <h2 id="outscale">Faire tourner OCaml sur Outscale avec bige-ops</h2>
+    <h2 id="outscale">Faire tourner OCaml sur un cloud souverain avec bige-ops</h2>
 <p>Déclare ton service en <code>kind: custom</code> avec l’image construite depuis ton Dockerfile (ou un dépôt Git), son port et sa mémoire : un binaire natif OCaml se contente de peu. En multi-VM il partage la VM app ; sur OKS il devient un Deployment (une image est requise pour un pod).</p>
     <table>
       <tr><th>Topologie</th><th>Sur Outscale</th><th>Pour</th></tr>
@@ -62,6 +62,7 @@
       <tr><td><code>multi-vm</code></td><td>VM app en subnet public derrière un LBU, une VM privée par base (security groups au CIDR du Net), NAT pour la sortie</td><td>la production simple et lisible</td></tr>
       <tr><td><code>oks</code></td><td>cluster OKS (control plane managé + nodepools), un Deployment par service, Service LoadBalancer → LBU</td><td>le scale horizontal, les microservices, l’HPA</td></tr>
     </table>
+    <p><strong>Sur OVHcloud</strong>, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. <strong>Sur Scaleway</strong>, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. <a href="pourquoi-outscale.html">Comparer les trois clouds souverains</a>.</p>
     <pre># service_config (extrait)
 web:
   kind: custom
@@ -176,7 +177,7 @@ web:
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

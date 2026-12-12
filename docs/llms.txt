@@ -1,6 +1,6 @@
 # bige-ops
 
-> Application desktop gratuite pour macOS et Linux. Elle compose une stack dans le Visual, écrit le Terraform dans le projet, puis crée les ressources sur le compte cloud de l’utilisateur après relecture du plan. Outscale et OVHcloud sont en bêta. Le fournisseur facture les machines ; bige-ops ne les vend pas.
+> Application desktop gratuite pour macOS et Linux qui aide à passer d’un PaaS ou d’un BaaS à son propre compte cloud. Elle compose une stack dans le Visual et estime son coût, scanne les failles du code et les CVE des dépendances, migre les bases de données (PostgreSQL, MySQL, MariaDB, MongoDB, Redis) et les fichiers S3 ou R2 avec vérification, écrit le Terraform dans le projet, puis crée les ressources sur le compte de l’utilisateur après relecture du plan. Ensuite, elle met en pause, met en veille automatique, redémarre et redéploie. Outscale et OVHcloud sont en bêta, Scaleway est à venir : trois clouds souverains et français. Le fournisseur facture les machines ; bige-ops ne les vend pas et n’a pas de serveur : les clés restent sur le poste.
 
 Simon Delamarre édite bige-ops. Les binaires publics sont sur github.com/simondelamarre/bige-ops-releases. Le site est https://bige.dev/.
 
@@ -17,16 +17,16 @@ Simon Delamarre édite bige-ops. Les binaires publics sont sur github.com/simond
 - [Comprendre bige-ops](https://bige.dev/comprendre-bige-ops.html): du PaaS et du BaaS vers un compte IaaS
 - [Simulations](https://bige.dev/layouts.html): comparer des variantes avant de déployer
 - [Réseau](https://bige.dev/reseau.html): entrée HTTPS, application et base sur le réseau privé
-- [Migration](https://bige.dev/migration.html): copie d’une base et d’objets, puis vérification
+- [Migration](https://bige.dev/migration.html): copie des bases de données et des objets, puis vérification
 - [Object Storage](https://bige.dev/oos.html): explorateur et copie d’objets
-- [Vulnérabilités](https://bige.dev/vulnerabilites.html): CWE, CVE, route et version corrigée
+- [Vulnérabilités](https://bige.dev/vulnerabilites.html): failles du code, CVE des dépendances, issue de correctifs par dépôt
 - [Configuration](https://bige.dev/config.html): fichiers générés et plan à relire
 - [Terminal et CLI](https://bige.dev/cli.html): terminal dans le contexte de la stack
 - [Glossaire](https://bige.dev/glossaire.html): VM, OMI, BSU, OOS, LBU, OKS, SecNumCloud
 
 ## Clouds
 
-- [Pourquoi Outscale](https://bige.dev/pourquoi-outscale.html): VM, OKS et Object Storage en bêta
+- [Clouds souverains](https://bige.dev/pourquoi-outscale.html): Outscale, OVHcloud et Scaleway côte à côte
 - [Régions Outscale](https://bige.dev/regions.html): cinq Régions, SecNumCloud 3.2 sur cloudgouv-eu-west-1
 
 ## À lire

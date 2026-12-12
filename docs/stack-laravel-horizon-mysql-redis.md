@@ -1,14 +1,30 @@
-# Laravel + Horizon + MySQL + Redis sur Outscale
+# Laravel + Horizon + MySQL + Redis sur un cloud souverain
 
-Laravel pour le produit, Horizon pour piloter les queues Redis, MySQL pour les données : la stack PHP moderne de nombreuses startups. bige-ops la pose sur Outscale en multi-VM, MySQL et Redis en subnet privé.
+Laravel pour le produit, Horizon pour piloter les queues Redis, MySQL pour les données : la stack PHP moderne de nombreuses startups. bige-ops la pose sur Outscale ou OVHcloud en multi-VM, MySQL et Redis en subnet privé.
 
 **En bref.** Topologie multi-vm : VM app (Laravel + workers Horizon) derrière un LBU, MySQL 8.4 et Redis sur VMs privées, backups OOS, NAT.
 
-## Pourquoi cette stack tourne bien sur Outscale
+## Sur un cloud souverain français
+
+Cet exemple est chiffré sur **Outscale**. bige-ops compose la même stack pour **OVHcloud**, en bêta ; **Scaleway** est à venir. Trois opérateurs français : tu choisis le tien au moment de déployer. [Comparer les trois clouds](https://bige.dev/pourquoi-outscale.html)
+
+### Outscale, le cloud de cet exemple
 
 - **Des bases rapides et stables** : Les volumes io1 garantissent jusqu’à 13 000 IOPS par volume : tes requêtes gardent des temps de réponse réguliers, même sous charge. [Volumes](https://docs.outscale.com/en/userguide/About-Volumes.html)
 - **Un réseau privé et des sauvegardes sûres** : Tes bases restent dans le réseau privé de ton projet, jamais exposées à Internet. Les sauvegardes partent vers l’Object Storage, compatible S3 et répliqué entre plusieurs zones.
-- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Pourquoi Outscale](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+- **Prêt pour les clients exigeants** : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. [Comparer les clouds](pourquoi-outscale.html) · [SecNumCloud 3.2](https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32)
+
+### OVHcloud, en bêta
+
+- **La même architecture** : instances Public Cloud, réseau privé avec passerelle, Load Balancer, Object Storage compatible S3 ou Managed Kubernetes. La recette sur un compte réel reste à faire.
+- **Une estimation sur la grille publique** : bige-ops chiffre la simulation sur le catalogue Public Cloud d’OVHcloud, ligne par ligne.
+- **Prêt pour les clients exigeants** : instances Public Cloud, Managed Kubernetes et Object Storage certifiés HDS ; Bare Metal Pod qualifié SecNumCloud 3.2. [Certification HDS](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification)
+
+### Scaleway, à venir
+
+- **Les mêmes briques** : Instances, Block Storage, Load Balancer, Object Storage compatible S3 et Kubernetes Kapsule.
+- **Une intégration à venir** : la simulation et le test en local fonctionnent déjà sans cloud ; le déploiement et l’estimation Scaleway arriveront avec l’intégration.
+- **Prêt pour les clients exigeants** : certifié HDS, qualification SecNumCloud en cours. [SecNumCloud chez Scaleway](https://www.scaleway.com/fr/security-and-compliance/secnumcloud/)
 
 ## Architecture
 
@@ -27,7 +43,7 @@ VM app tinav6.c4r8p2 (Laravel PHP-FPM + Horizon) derrière LBU ; MySQL 8.4 LTS e
 | EIP VM app-app (attachée) | IP publique de la VM app |
 | EIP NAT (attachée supplémentaire) | IP publique du NAT |
 
-L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation.
+L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation ; sur OVHcloud, elle part du catalogue Public Cloud.
 
 
 
@@ -92,14 +108,14 @@ Avec ta clé OpenCVE, chaque composant reconnu (image, paquet installé) est rap
 | Redis | [Redis](https://app.opencve.io/cve/?vendor=redis&product=redis) | reconnu automatiquement depuis l’image redis:8-alpine · exposition : privée |
 | PHP, Laravel | [PHP](https://app.opencve.io/cve/?vendor=php&product=php) · [Laravel](https://app.opencve.io/cve/?vendor=laravel&product=framework) | fiche de référence (pas encore reconnu automatiquement) ; paquets Composer vérifiés dans OSV |
 
-Sur ton poste, sans clé ni IA (mode direct) : routes Laravel (Route::) et connexion exigée (middleware('auth')), exécution de commandes construites avec des données externes, mots de passe ou clés écrits en clair dans le code, paquets Composer vérifiés dans OSV ; le HTML affiché sans échappement dans Blade ({!! !!}) est transmis à l’audit approfondi. Détail : PHP sur Outscale.
+Sur ton poste, sans clé ni IA (mode direct) : routes Laravel (Route::) et connexion exigée (middleware('auth')), exécution de commandes construites avec des données externes, mots de passe ou clés écrits en clair dans le code, paquets Composer vérifiés dans OSV ; le HTML affiché sans échappement dans Blade ({!! !!}) est transmis à l’audit approfondi. Détail : PHP sur un cloud souverain.
 
 Audit approfondi (bige-ops advanced, ta propre clé d’IA) : relit les pistes repérées, confirme les vraies failles, écarte les fausses alertes et classe chacune par type de faille, selon le catalogue de référence (CWE), avec son urgence et un ticket GitHub prêt à ouvrir.
 
 ## Avant le deploy
 
 - `validate` (services custom, HTTPS sans ORN EIM refusé, rappel NAT pour les VMs privées)
-- `preflight` : clés Outscale, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
+- `preflight` : clés du fournisseur cloud, OMI, stack, IP des hôtes, Dockerfile, secrets build/runtime, jeton GitHub, alerte backup OOS ; une erreur bloque le deploy
 - `plan` : Terraform, risques de perte de données ; buckets OOS protégés
 - Vulnérabilités : failles connues des composants (OpenCVE) classées selon leur exposition, `latest` signalé, dépôts relus sur ton poste, sans clé ni IA
 

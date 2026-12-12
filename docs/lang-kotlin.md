@@ -1,6 +1,6 @@
-# Kotlin sur Outscale
+# Kotlin sur un cloud souverain
 
-Kotlin a gagné le serveur après Android : concision, null-safety, coroutines. Ktor pour des services légers, Spring Boot en Kotlin pour profiter de tout l’écosystème Spring. Sur Outscale, bige-ops les traite comme des services JVM.
+Kotlin a gagné le serveur après Android : concision, null-safety, coroutines. Ktor pour des services légers, Spring Boot en Kotlin pour profiter de tout l’écosystème Spring. Sur Outscale ou OVHcloud, bige-ops les traite comme des services JVM.
 
 **En bref.** Kotlin tourne sur la JVM : runtime java dans bige-ops (port 8080, 1 GiB), image construite par Gradle depuis ton Dockerfile.
 
@@ -10,13 +10,15 @@ Kotlin a gagné le serveur après Android : concision, null-safety, coroutines. 
 - **Spring Boot en Kotlin** : Spring prend Kotlin en charge de première classe : DSL de beans, coroutines dans WebFlux, extensions Kotlin pour Spring Data. ([doc](https://spring.io/guides/tutorials/spring-boot-kotlin) · [OpenCVE](https://app.opencve.io/cve/?vendor=vmware&product=spring_boot) · [OpenCVE](https://app.opencve.io/cve/?vendor=jetbrains&product=kotlin))
 - **Gradle Kotlin DSL** : Le build idiomatique d’un projet Kotlin (build.gradle.kts), qui produit un JAR exécutable pour l’image. ([doc](https://docs.gradle.org/current/userguide/userguide.html) · [OpenCVE](https://app.opencve.io/cve/?vendor=gradle&product=gradle))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Un service Kotlin se déclare en runtime java : 1 GiB et le port 8080 par défaut, ajustables par service (memory_mb, réplicas, HPA sur OKS). Ktor tient souvent dans 512 MiB.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout custom --runtime java --web none --worker \

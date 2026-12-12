@@ -1,6 +1,6 @@
-# .NET sur Outscale
+# .NET sur un cloud souverain
 
-ASP.NET Core est multiplateforme, rapide et tourne parfaitement sous Linux, en conteneur. Sur Outscale, bige-ops pose ton API .NET derrière un LBU, PostgreSQL en subnet privé et RabbitMQ pour la messagerie.
+ASP.NET Core est multiplateforme, rapide et tourne parfaitement sous Linux, en conteneur. Sur Outscale ou OVHcloud, bige-ops pose ton API .NET derrière un LBU, PostgreSQL en subnet privé et RabbitMQ pour la messagerie.
 
 **En bref.** Un service .NET se déclare en runtime custom construit depuis ton Dockerfile (port 8080, le port par défaut des images ASP.NET Core récentes), avec ASPNETCORE_ENVIRONMENT=Production.
 
@@ -10,13 +10,15 @@ ASP.NET Core est multiplateforme, rapide et tourne parfaitement sous Linux, en c
 - **Entity Framework Core** : L’ORM de .NET : LINQ, migrations, suivi des changements ; PostgreSQL via le fournisseur Npgsql. ([doc](https://learn.microsoft.com/ef/core/) · [OpenCVE](https://app.opencve.io/cve/?vendor=npgsql&product=npgsql))
 - **Messagerie** : Le client .NET de RabbitMQ (ou une couche comme MassTransit) pour les commandes et événements entre services. ([doc](https://www.rabbitmq.com/client-libraries/dotnet) · [OpenCVE](https://app.opencve.io/cve/?vendor=rabbitmq&product=rabbitmq))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Déclare api (et worker pour un consumer ou un BackgroundService) en runtime custom : port 8080, mémoire réglable, image construite depuis ton Dockerfile. Le LBU termine le TLS ; Kestrel parle HTTP derrière.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 # service_config (extrait)

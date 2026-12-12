@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>API Go, PostgreSQL et NATS sur Outscale — bige-ops</title>
-  <meta name="description" content="API Go, NATS JetStream et PostgreSQL 17 sur Outscale : VM compacte derrière un LBU HTTPS, base privée, backups OOS, CVE." />
+  <title>API Go, PostgreSQL et NATS sur un cloud souverain — bige-ops</title>
+  <meta name="description" content="API Go, NATS JetStream et PostgreSQL 17 sur un cloud souverain : VM compacte derrière un LBU HTTPS, base privée, backups OOS, CVE." />
   <link rel="canonical" href="https://bige.dev/stack-go-postgresql-nats.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -12,23 +12,23 @@
   <meta property="og:site_name" content="bige-ops" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://bige.dev/stack-go-postgresql-nats.html" />
-  <meta property="og:title" content="API Go, PostgreSQL et NATS sur Outscale — bige-ops" />
-  <meta property="og:description" content="API Go, NATS JetStream et PostgreSQL 17 sur Outscale : VM compacte derrière un LBU HTTPS, base privée, backups OOS, CVE." />
+  <meta property="og:title" content="API Go, PostgreSQL et NATS sur un cloud souverain — bige-ops" />
+  <meta property="og:description" content="API Go, NATS JetStream et PostgreSQL 17 sur un cloud souverain : VM compacte derrière un LBU HTTPS, base privée, backups OOS, CVE." />
   <meta property="og:image" content="https://bige.dev/screens/site-simule.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "API Go, PostgreSQL et NATS sur Outscale", "description": "API Go, NATS JetStream et PostgreSQL 17 sur Outscale : VM compacte derrière un LBU HTTPS, base privée, backups OOS, CVE.", "inLanguage": "fr", "url": "https://bige.dev/stack-go-postgresql-nats.html", "keywords": "Go, Golang, NATS, JetStream, PostgreSQL, pgx, Gin, LBU, OOS, Outscale, OpenCVE, OSV", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "API Go, PostgreSQL et NATS sur Outscale", "item": "https://bige.dev/stack-go-postgresql-nats.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "API Go, PostgreSQL et NATS sur un cloud souverain", "description": "API Go, NATS JetStream et PostgreSQL 17 sur un cloud souverain : VM compacte derrière un LBU HTTPS, base privée, backups OOS, CVE.", "inLanguage": "fr", "url": "https://bige.dev/stack-go-postgresql-nats.html", "keywords": "Go, Golang, NATS, JetStream, PostgreSQL, pgx, Gin, LBU, OOS, Outscale, OVHcloud, Scaleway, OpenCVE, OSV", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": "API Go, PostgreSQL et NATS sur un cloud souverain", "item": "https://bige.dev/stack-go-postgresql-nats.html"}]}]}</script>
 <link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="stacks.html">Stacks &amp; langages</a> · <a href="documentation.html">Toute la doc</a></p>
 
-    <h1 id="go-postgresql-nats-sur-outscale">Go + PostgreSQL + NATS sur Outscale</h1>
+    <h1 id="go-postgresql-nats-sur-outscale">Go + PostgreSQL + NATS sur un cloud souverain</h1>
     <p class="lead">
-      Des API Go et des services qui échangent par messages NATS : sobre, rapide, facile à faire grandir. Go consomme si peu qu’une petite VM porte l’API, les consumers et le serveur NATS ; bige-ops la pose sur Outscale avec PostgreSQL en subnet privé.
+      Des API Go et des services qui échangent par messages NATS : sobre, rapide, facile à faire grandir. Go consomme si peu qu’une petite VM porte l’API, les consumers et le serveur NATS ; bige-ops la pose sur Outscale ou OVHcloud avec PostgreSQL en subnet privé.
     </p>
 
     <div class="callout">
@@ -51,14 +51,28 @@ flowchart LR
       <figcaption>NATS sur la VM app, joignable du seul Net ; PostgreSQL privé.</figcaption>
     </figure>
 
-    <h2 id="pourquoi-outscale">Pourquoi cette stack tourne bien sur Outscale</h2>
+    <h2 id="pourquoi-outscale">Sur un cloud souverain français</h2>
+    <p>Cet exemple est chiffré sur <strong>Outscale</strong>. bige-ops compose la même stack pour <strong>OVHcloud</strong>, en bêta ; <strong>Scaleway</strong> est à venir. Trois opérateurs français : tu choisis le tien au moment de déployer. <a href="pourquoi-outscale.html">Comparer les trois clouds</a>.</p>
+    <h3 id="chez-outscale">Outscale, le cloud de cet exemple</h3>
     <ul>
       <li><strong>Des bases rapides et stables</strong> : Les volumes io1 garantissent jusqu’à 13 000 IOPS par volume : tes requêtes gardent des temps de réponse réguliers, même sous charge. <a href="https://docs.outscale.com/en/userguide/About-Volumes.html" target="_blank" rel="noopener noreferrer">Volumes</a></li>
       <li><strong>Un réseau privé et des sauvegardes sûres</strong> : Tes bases restent dans le réseau privé de ton projet, jamais exposées à Internet. Les sauvegardes partent vers l’Object Storage, compatible S3 et répliqué entre plusieurs zones.</li>
-      <li><strong>Prêt pour les clients exigeants</strong> : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. <a href="pourquoi-outscale.html">Pourquoi Outscale</a> · <a href="https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32" target="_blank" rel="noopener noreferrer">SecNumCloud 3.2</a></li>
+      <li><strong>Prêt pour les clients exigeants</strong> : Régions qualifiées SecNumCloud 3.2 pour le secteur public, certification HDS pour la santé. <a href="pourquoi-outscale.html">Comparer les clouds</a> · <a href="https://www.3ds.com/newsroom/press-releases/outscale-first-cloud-qualified-secnumcloud-32" target="_blank" rel="noopener noreferrer">SecNumCloud 3.2</a></li>
+    </ul>
+    <h3 id="chez-ovhcloud">OVHcloud, en bêta</h3>
+    <ul>
+      <li><strong>La même architecture</strong> : instances Public Cloud, réseau privé avec passerelle, Load Balancer, Object Storage compatible S3 ou Managed Kubernetes. La recette sur un compte réel reste à faire.</li>
+      <li><strong>Une estimation sur la grille publique</strong> : bige-ops chiffre la simulation sur le catalogue Public Cloud d’OVHcloud, ligne par ligne.</li>
+      <li><strong>Prêt pour les clients exigeants</strong> : instances Public Cloud, Managed Kubernetes et Object Storage certifiés HDS ; Bare Metal Pod qualifié SecNumCloud 3.2. <a href="https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-certification" target="_blank" rel="noopener noreferrer">Certification HDS</a></li>
+    </ul>
+    <h3 id="chez-scaleway">Scaleway, à venir</h3>
+    <ul>
+      <li><strong>Les mêmes briques</strong> : Instances, Block Storage, Load Balancer, Object Storage compatible S3 et Kubernetes Kapsule.</li>
+      <li><strong>Une intégration à venir</strong> : la simulation et le test en local fonctionnent déjà sans cloud ; le déploiement et l’estimation Scaleway arriveront avec l’intégration.</li>
+      <li><strong>Prêt pour les clients exigeants</strong> : certifié HDS, qualification SecNumCloud en cours. <a href="https://www.scaleway.com/fr/security-and-compliance/secnumcloud/" target="_blank" rel="noopener noreferrer">SecNumCloud chez Scaleway</a></li>
     </ul>
 
-    <h2 id="architecture">Architecture sur Outscale</h2>
+    <h2 id="architecture">Architecture de l’exemple sur Outscale</h2>
     <ul>
       <li><strong>VM app</strong> <code>tinav6.c2r4p2</code> (2 vCPU, 4 GiB) : l’API Go (runtime <code>go</code>, 256 MiB, port 8080), le worker qui consomme les sujets NATS, et le serveur NATS lui-même, déclaré en service <code>custom</code> (image <code>nats:2.15</code>, option <code>-js</code> pour JetStream, port 4222).</li>
       <li><strong>PostgreSQL 17</strong> sur VM privée <code>tinav6.c4r8p2</code>, disque <code>io1</code> 60 GiB / 3 000 IOPS.</li>
@@ -76,7 +90,7 @@ flowchart LR
       <tr><td>EIP VM app-app (attachée)</td><td>IP publique de la VM app</td></tr>
       <tr><td>EIP NAT (attachée supplémentaire)</td><td>IP publique du NAT</td></tr>
     </table>
-    <p>L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation.</p>
+    <p>L’estimation, ligne par ligne sur les tarifs publics d’Outscale, s’affiche dans l’app dès que tu ouvres cette simulation ; sur OVHcloud, elle part du catalogue Public Cloud.</p>
     <p><strong>Variante : NATS sur sa propre VM.</strong> Quand le trafic de messages grandit, sors NATS sur une VM privée <code>tinav6.c2r4p2</code> (composant <code>vm</code>, Docker installé par bige-ops, serveur lancé avec l’image officielle).</p>
     <p>Le projet utilisé, à reproduire chez toi :</p>
     <pre>bige-ops init -n stack-go-postgresql-nats
@@ -169,7 +183,7 @@ components:
       <tr><td>NATS Server</td><td><a href="https://app.opencve.io/cve/?vendor=nats&amp;product=nats-server" target="_blank" rel="noopener noreferrer">NATS Server</a></td><td>fiche de référence (pas encore reconnu automatiquement)</td></tr>
       <tr><td>Gin, pgx</td><td><a href="https://app.opencve.io/cve/?vendor=gin-gonic&amp;product=gin" target="_blank" rel="noopener noreferrer">Gin</a> · <a href="https://app.opencve.io/cve/?vendor=jackc&amp;product=pgx" target="_blank" rel="noopener noreferrer">pgx</a></td><td>fiche de référence (pas encore reconnu automatiquement) ; modules de go.mod vérifiés dans OSV</td></tr>
     </table>
-    <p>Sur ton poste, sans clé ni IA (le mode direct) : bige-ops repère les routes net/http et Gin, et signale la vérification des certificats HTTPS désactivée, les mots de passe ou clés écrits en clair dans le code et la lecture de fichiers hors du dossier prévu ; les modules de ton <code>go.mod</code> sont vérifiés dans OSV. Détail : <a href="lang-go.html">Go sur Outscale</a>.</p>
+    <p>Sur ton poste, sans clé ni IA (le mode direct) : bige-ops repère les routes net/http et Gin, et signale la vérification des certificats HTTPS désactivée, les mots de passe ou clés écrits en clair dans le code et la lecture de fichiers hors du dossier prévu ; les modules de ton <code>go.mod</code> sont vérifiés dans OSV. Détail : <a href="lang-go.html">Go sur un cloud souverain</a>.</p>
 
     <p>
       <strong>bige-ops advanced</strong> va plus loin avec ta propre clé d’IA : un agent
@@ -186,7 +200,7 @@ components:
     <h2 id="avant-deploy">Ce que bige-ops vérifie avant le deploy</h2>
     <ul>
       <li><code>bige-ops validate</code> : structure du projet, services custom (image ou dépôt requis), listener HTTPS refusé sans ORN de certificat EIM, et rappel du NAT dès qu’une VM privée existe (c’est lui qui permet <code>docker pull</code> et <code>apt</code> depuis le subnet privé).</li>
-      <li><code>bige-ops preflight</code> : clés Outscale présentes, OMI résolue, stack déclarée, IP des hôtes après l’apply, Dockerfile trouvé, secrets de build et d’exécution présents dans le coffre, jeton GitHub pour les dépôts privés, et alerte si une base n’a pas de backup vers OOS. Une erreur bloque le deploy.</li>
+      <li><code>bige-ops preflight</code> : clés du fournisseur cloud présentes, OMI résolue, stack déclarée, IP des hôtes après l’apply, Dockerfile trouvé, secrets de build et d’exécution présents dans le coffre, jeton GitHub pour les dépôts privés, et alerte si une base n’a pas de backup vers OOS. Une erreur bloque le deploy.</li>
       <li><code>bige-ops plan</code> : le plan Terraform avant tout apply, avec les risques de perte de données signalés ; les buckets OOS sont protégés contre la destruction.</li>
       <li><strong>Vulnérabilités</strong> : composants de la stack comparés aux failles connues avec OpenCVE et classés selon leur exposition, images en <code>latest</code> signalées, dépôts relus sur ton poste, sans clé ni IA.</li>
     </ul>
@@ -269,7 +283,7 @@ components:
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

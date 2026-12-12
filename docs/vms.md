@@ -6,6 +6,8 @@
 - **Multi-VM** (code `multi-vm`) : rôles séparés (app / data) dans le même Net.
 - Puis : generate → **apply** (infra) → **deploy** (apps).
 
+**Chez OVHcloud et Scaleway.** Chez **OVHcloud**, en bêta, une VM est une instance Public Cloud, choisie dans la grille de gabarits de la région. Chez **Scaleway**, ce seront les Instances, à venir. Le formulaire, le test en local et la revue du plan restent les mêmes.
+
 Doc Outscale : [À propos des VM](https://docs.outscale.com/fr/userguide/À-propos-des-VM.html)
 
 HTML : [vms.html](https://bige.dev/vms.html)

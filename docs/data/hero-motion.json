@@ -2,8 +2,8 @@
   "accessibleLabel": "Simple comme un PaaS. Simple comme un BaaS. Flexible pour migrer ton IaaS. Tes migrations, tes tests, tes failles, tes optimisations. 100% gratuit. 100% local.",
   "staticLines": [
     { "text": "Simple comme un PaaS ou un BaaS." },
-    { "text": "Flexible pour migrer ton IaaS.", "accentText": "ton IaaS" },
-    { "text": "Tes migrations, tes tests, tes failles, tes optimisations €." },
+    { "text": "Flexible pour migrer vers ton IaaS.", "accentText": "ton IaaS" },
+    { "text": "Tes migrations, tes tests, tes failles, tes optimisations." },
     { "text": "100% gratuit, 100% local." }
   ],
   "typography": {
@@ -26,7 +26,7 @@
       "id": "migration",
       "lines": [
         { "text": "Flexible pour migrer", "weight": 700 },
-        { "text": "ton IaaS.", "accentText": "ton IaaS", "weight": 700 }
+        { "text": "vers ton IaaS.", "accentText": "vers ton IaaS.", "weight": 700 }
       ],
       "holdMs": 4700
     },
@@ -34,7 +34,7 @@
       "id": "control",
       "mode": "rewrite",
       "prefix": "Tes ",
-      "keywords": ["migrations", "tests", "failles", "optimisations €"],
+      "keywords": ["migrations", "tests", "failles", "optimisations"],
       "punctuation": ".",
       "weight": 700,
       "keywordHoldMs": 1150

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>.NET sur Outscale : ASP.NET Core, Entity Framework Core — bige-ops</title>
-  <meta name="description" content=".NET sur Outscale avec bige-ops : ASP.NET Core, Entity Framework Core, Npgsql, PostgreSQL, RabbitMQ. LBU HTTPS, base privée, CVE OpenCVE." />
+  <title>.NET sur un cloud souverain : ASP.NET Core, Entity Framework Core — bige-ops</title>
+  <meta name="description" content=".NET sur un cloud souverain avec bige-ops : ASP.NET Core, Entity Framework Core, Npgsql, PostgreSQL, RabbitMQ. LBU HTTPS, base privée, CVE OpenCVE." />
   <link rel="canonical" href="https://bige.dev/lang-dotnet.html" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0b0d10" />
@@ -12,23 +12,23 @@
   <meta property="og:site_name" content="bige-ops" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:url" content="https://bige.dev/lang-dotnet.html" />
-  <meta property="og:title" content=".NET sur Outscale : ASP.NET Core, Entity Framework Core — bige-ops" />
-  <meta property="og:description" content=".NET sur Outscale avec bige-ops : ASP.NET Core, Entity Framework Core, Npgsql, PostgreSQL, RabbitMQ. LBU HTTPS, base privée, CVE OpenCVE." />
+  <meta property="og:title" content=".NET sur un cloud souverain : ASP.NET Core, Entity Framework Core — bige-ops" />
+  <meta property="og:description" content=".NET sur un cloud souverain avec bige-ops : ASP.NET Core, Entity Framework Core, Npgsql, PostgreSQL, RabbitMQ. LBU HTTPS, base privée, CVE OpenCVE." />
   <meta property="og:image" content="https://bige.dev/screens/hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": ".NET sur Outscale : ASP.NET Core, Entity Framework Core", "description": ".NET sur Outscale avec bige-ops : ASP.NET Core, Entity Framework Core, Npgsql, PostgreSQL, RabbitMQ. LBU HTTPS, base privée, CVE OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-dotnet.html", "keywords": ".NET, ASP.NET Core, Entity Framework Core, EF Core, C#, Npgsql, PostgreSQL, RabbitMQ, Kestrel, Outscale, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": ".NET sur Outscale : ASP.NET Core, Entity Framework Core", "item": "https://bige.dev/lang-dotnet.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": ".NET sur un cloud souverain : ASP.NET Core, Entity Framework Core", "description": ".NET sur un cloud souverain avec bige-ops : ASP.NET Core, Entity Framework Core, Npgsql, PostgreSQL, RabbitMQ. LBU HTTPS, base privée, CVE OpenCVE.", "inLanguage": "fr", "url": "https://bige.dev/lang-dotnet.html", "keywords": ".NET, ASP.NET Core, Entity Framework Core, EF Core, C#, Npgsql, PostgreSQL, RabbitMQ, Kestrel, Outscale, OVHcloud, Scaleway, OpenCVE", "isPartOf": {"@type": "WebSite", "name": "bige-ops", "url": "https://bige.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://bige.dev/"}, {"@type": "ListItem", "position": 2, "name": "Stacks et langages", "item": "https://bige.dev/stacks.html"}, {"@type": "ListItem", "position": 3, "name": ".NET sur un cloud souverain : ASP.NET Core, Entity Framework Core", "item": "https://bige.dev/lang-dotnet.html"}]}]}</script>
 <link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script></head>
 <body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir l’app</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
   <main>
     <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="stacks.html">Stacks &amp; langages</a> · <a href="documentation.html">Toute la doc</a></p>
 
-    <h1 id="net-sur-outscale">.NET sur Outscale</h1>
+    <h1 id="net-sur-outscale">.NET sur un cloud souverain</h1>
     <p class="lead">
-      ASP.NET Core est multiplateforme, rapide et tourne parfaitement sous Linux, en conteneur. Sur Outscale, bige-ops pose ton API .NET derrière un LBU, PostgreSQL en subnet privé et RabbitMQ pour la messagerie.
+      ASP.NET Core est multiplateforme, rapide et tourne parfaitement sous Linux, en conteneur. Sur Outscale ou OVHcloud, bige-ops pose ton API .NET derrière un LBU, PostgreSQL en subnet privé et RabbitMQ pour la messagerie.
     </p>
 
     <div class="callout">
@@ -48,7 +48,7 @@
     <p>Le client .NET de RabbitMQ (ou une couche comme MassTransit) pour les commandes et événements entre services.</p>
     <p><a href="https://www.rabbitmq.com/client-libraries/dotnet" target="_blank" rel="noopener noreferrer">documentation officielle</a> · <a href="https://app.opencve.io/cve/?vendor=rabbitmq&amp;product=rabbitmq" target="_blank" rel="noopener noreferrer">RabbitMQ sur OpenCVE</a></p>
 
-    <h2 id="outscale">Faire tourner .NET sur Outscale avec bige-ops</h2>
+    <h2 id="outscale">Faire tourner .NET sur un cloud souverain avec bige-ops</h2>
 <p>Déclare <code>api</code> (et <code>worker</code> pour un consumer ou un <code>BackgroundService</code>) en runtime <code>custom</code> : port 8080, mémoire réglable, image construite depuis ton Dockerfile. Le LBU termine le TLS ; Kestrel parle HTTP derrière.</p>
     <table>
       <tr><th>Topologie</th><th>Sur Outscale</th><th>Pour</th></tr>
@@ -56,6 +56,7 @@
       <tr><td><code>multi-vm</code></td><td>VM app en subnet public derrière un LBU, une VM privée par base (security groups au CIDR du Net), NAT pour la sortie</td><td>la production simple et lisible</td></tr>
       <tr><td><code>oks</code></td><td>cluster OKS (control plane managé + nodepools), un Deployment par service, Service LoadBalancer → LBU</td><td>le scale horizontal, les microservices, l’HPA</td></tr>
     </table>
+    <p><strong>Sur OVHcloud</strong>, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. <strong>Sur Scaleway</strong>, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. <a href="pourquoi-outscale.html">Comparer les trois clouds souverains</a>.</p>
     <pre># service_config (extrait)
 api:
   runtime: custom
@@ -169,7 +170,7 @@ api:
         </div>
       </div>
       <p class="meta">
-        Gratuit · simulateur local pour Outscale ·
+        Gratuit · simulateur local pour clouds souverains : Outscale, OVHcloud, Scaleway ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger</a> ·
         <a href="https://github.com/simondelamarre/bige-ops-releases/issues">Signaler / suggérer</a>
       </p>

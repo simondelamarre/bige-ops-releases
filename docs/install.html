@@ -108,7 +108,7 @@ open /Applications/bige-ops.app</pre>
       </thead>
       <tbody>
         <tr><td>CLI <code>bige-ops</code> embarquée</td><td>Tout le moteur : validate, generate, estimate</td></tr>
-        <tr><td><strong>Terraform</strong></td><td><code>plan</code> et <code>apply</code> sur l’infra Outscale</td></tr>
+        <tr><td><strong>Terraform</strong></td><td><code>plan</code> et <code>apply</code> sur l’infra Outscale ou OVHcloud</td></tr>
         <tr><td><strong>oks-cli</strong> embarqué</td><td>Cluster OKS : création, nodepools, kubeconfig</td></tr>
         <tr><td><strong>kubectl</strong></td><td>Deploy des manifests sur OKS, et sur le cluster local</td></tr>
         <tr><td><strong>Docker</strong> / SSH</td><td>Tests en local (Docker Compose) et deploy applicatif sur VMs (build + compose)</td></tr>
@@ -119,7 +119,7 @@ open /Applications/bige-ops.app</pre>
     <h2 id="premier-lancement">Premier lancement</h2>
     <ul>
       <li>Choisis un <strong>workspace</strong> : un simple dossier local où vivront tes simulations.</li>
-      <li>Créer l’espace du <strong>cloud choisi</strong> dans l’app : Outscale ou OVHcloud en bêta. Renseigner les accès pour agir sur le compte, ou rester sans credentials en <strong>mode projection</strong> pour composer et estimer.</li>
+      <li>Créer l’espace du <strong>cloud choisi</strong> dans l’app : Outscale ou OVHcloud en bêta, Scaleway à venir. Renseigner les accès pour agir sur le compte, ou rester sans credentials en <strong>mode projection</strong> pour composer et estimer.</li>
       <li>Crée une première simulation, teste-la en local si tu veux, puis <code>validate</code> / <code>generate</code> avant tout <code>plan</code>.</li>
     </ul>
     <p>

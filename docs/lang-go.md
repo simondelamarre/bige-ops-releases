@@ -1,6 +1,6 @@
-# Go sur Outscale
+# Go sur un cloud souverain
 
-Un binaire statique, une empreinte mémoire minuscule, une concurrence native : Go est taillé pour les API et les services réseau. Sur Outscale, une VM modeste suffit souvent ; bige-ops la dimensionne et vérifie si tes routes Gin et net/http demandent une connexion.
+Un binaire statique, une empreinte mémoire minuscule, une concurrence native : Go est taillé pour les API et les services réseau. Sur Outscale ou OVHcloud, une VM modeste suffit souvent ; bige-ops la dimensionne et vérifie si tes routes Gin et net/http demandent une connexion.
 
 **En bref.** Runtime go dans bige-ops : port 8080, 256 MiB par service par défaut. Côté failles : routes net/http et Gin accessibles sans connexion, modules Go (go.mod) et image golang comparés aux failles connues.
 
@@ -10,13 +10,15 @@ Un binaire statique, une empreinte mémoire minuscule, une concurrence native : 
 - **Gin** : Le framework web Go le plus utilisé : routeur rapide, middlewares, binding. bige-ops repère les routes r.GET(), group.POST() et les groupes r.Group() ; une API ouverte à n’importe quel site est transmise à l’audit approfondi. ([doc](https://gin-gonic.com/en/docs/) · [OpenCVE](https://app.opencve.io/cve/?vendor=gin-gonic&product=gin))
 - **chi, Echo, pgx** : chi et Echo sont d’autres routeurs courants ; pgx est le driver PostgreSQL de référence. Leurs versions dans go.mod sont comparées aux failles connues, comme tous tes modules. ([doc](https://pkg.go.dev/github.com/jackc/pgx/v5) · [OpenCVE](https://app.opencve.io/cve/?vendor=go-chi&product=chi) · [OpenCVE](https://app.opencve.io/cve/?vendor=labstack&product=echo) · [OpenCVE](https://app.opencve.io/cve/?vendor=jackc&product=pgx))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Le runtime go de bige-ops prévoit 256 MiB et le port 8080 : un binaire Go dans une image distroless ou scratch démarre en quelques millisecondes. Une VM app tinav6.c2r4p2 (2 vCPU, 4 GiB) porte confortablement une API et ses consumers.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout go-app --name api

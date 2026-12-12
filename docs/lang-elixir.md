@@ -1,6 +1,6 @@
-# Elixir et Phoenix sur Outscale
+# Elixir et Phoenix sur un cloud souverain
 
-Phoenix et LiveView donnent du temps réel sans JavaScript à écrire, sur la machine virtuelle Erlang qui tient des millions de connexions. bige-ops pose ta release Phoenix sur Outscale avec PostgreSQL en subnet privé.
+Phoenix et LiveView donnent du temps réel sans JavaScript à écrire, sur la machine virtuelle Erlang qui tient des millions de connexions. bige-ops pose ta release Phoenix sur Outscale ou OVHcloud avec PostgreSQL en subnet privé.
 
 **En bref.** Runtime elixir dans bige-ops : port 4000, 512 MiB, MIX_ENV=prod, image construite avec mix release. Layout prêt à l’emploi : elixir-phoenix.
 
@@ -11,13 +11,15 @@ Phoenix et LiveView donnent du temps réel sans JavaScript à écrire, sur la ma
 - **Oban** : Les jobs de fond persistés dans PostgreSQL : pas de broker en plus, la base fait la file. ([doc](https://hexdocs.pm/oban/Oban.html))
 - **Erlang/OTP et mix release** : mix release produit une release autonome (runtime Erlang inclus), idéale dans une image Docker légère. Voir aussi Phoenix et les releases. ([doc](https://hexdocs.pm/mix/Mix.Tasks.Release.html) · [OpenCVE](https://app.opencve.io/cve/?vendor=elixir-lang&product=elixir) · [OpenCVE](https://app.opencve.io/cve/?vendor=erlang&product=otp))
 
-## Sur Outscale avec bige-ops
+## Sur un cloud souverain avec bige-ops
 
 Le runtime elixir de bige-ops expose Phoenix sur le port 4000 avec 512 MiB et MIX_ENV=prod. Ton Dockerfile construit la release (mix release) ; le LBU termine le TLS et parle HTTP à Phoenix.
 
 - `single-vm` : une VM publique, apps + bases en Docker Compose (prototype, démo).
 - `multi-vm` : VM app derrière un LBU, une VM privée par base, NAT pour la sortie (production lisible).
 - `oks` : cluster OKS, un Deployment par service, Service LoadBalancer → LBU (scale, microservices, HPA).
+
+**Sur OVHcloud**, en bêta, les mêmes topologies passent par des instances Public Cloud, un réseau privé avec passerelle, un Load Balancer ou Managed Kubernetes ; la recette sur un compte réel reste à faire. **Sur Scaleway**, à venir, elles s’appuieront sur Instances et Kubernetes Kapsule. La simulation et le test en local ne dépendent d’aucun cloud. [Comparer les trois clouds souverains](https://bige.dev/pourquoi-outscale.html)
 
 ```
 bige-ops add layout elixir-phoenix --name live
