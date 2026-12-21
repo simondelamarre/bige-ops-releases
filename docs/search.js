@@ -148,7 +148,7 @@
     show(ranked); return ranked;
   }
   async function loadIndex() {
-    if (!indexPromise) indexPromise = fetch('/search-index.json').then((response) => {
+    if (!indexPromise) indexPromise = fetch('/search-index.json', { cache: 'no-cache' }).then((response) => { // revalidate: a new article is searchable at once
       if (!response.ok) throw new Error('Index de recherche indisponible'); return response.json();
     }).then((data) => { documents = data.documents || []; return data; });
     return indexPromise;
