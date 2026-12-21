@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bige.dev/agent.html</loc></url>
+  <url><loc>https://bige.dev/agents-modeles.html</loc></url>
   <url><loc>https://bige.dev/bases-complexes.html</loc></url>
   <url><loc>https://bige.dev/bases.html</loc></url>
   <url><loc>https://bige.dev/billing.html</loc></url>
@@ -58,6 +59,7 @@
   <url><loc>https://bige.dev/blog/50-agent-mcp-pilote-stacks-notes-slides.html</loc></url>
   <url><loc>https://bige.dev/blog/51-workflows-pieges-secrets-ci-hashicorp-redis.html</loc></url>
   <url><loc>https://bige.dev/blog/52-node-keycloak-noyau-linux-correctifs-decembre.html</loc></url>
+  <url><loc>https://bige.dev/blog/53-crosstensor-passerelle-ia-francaise.html</loc></url>
   <url><loc>https://bige.dev/blog/</loc></url>
   <url><loc>https://bige.dev/catalogue-prix.html</loc></url>
   <url><loc>https://bige.dev/cli.html</loc></url>

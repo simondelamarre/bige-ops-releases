@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" /><meta name="robots" content="max-image-preview:large">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agents &amp; modèles : réglages LLM et MCP — bige-ops</title>
+  <meta name="description" content="Brancher OpenRouter, Crosstensor, Mistral, Anthropic, OpenAI, Gemini ou le modèle local dans bige-ops, puis connecter Codex, Claude Code ou Cursor par MCP." />
+  <link rel="canonical" href="https://bige.dev/agents-modeles.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="bige-ops" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://bige.dev/agents-modeles.html" />
+  <meta property="og:title" content="Agents &amp; modèles : réglages LLM et MCP — bige-ops" />
+  <meta property="og:description" content="Brancher OpenRouter, Crosstensor, Mistral, Anthropic, OpenAI, Gemini ou le modèle local dans bige-ops, puis connecter Codex, Claude Code ou Cursor par MCP." />
+  <meta property="og:image" content="https://bige.dev/screens/hero.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+<link rel="stylesheet" href="navigation.css?v=2"><link rel="stylesheet" href="search.css?v=2"><script src="search.js?v=6" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Agents & modèles : réglages LLM et MCP — bige-ops","description":"Brancher OpenRouter, Crosstensor, Mistral, Anthropic, OpenAI, Gemini ou le modèle local dans bige-ops, puis connecter Codex, Claude Code ou Cursor par MCP.","url":"https://bige.dev/agents-modeles.html","isPartOf":{"@type":"WebSite","name":"bige-ops","url":"https://bige.dev/"}}</script></head>
+<body><header class="global-header"><a class="global-brand" href="index.html"><img src="favicon.svg" width="30" height="30" alt="">bige<span>-ops</span></a><nav aria-label="Navigation principale"><a href="index.html#parcours">Voir le parcours</a><a href="index.html#features">Fonctionnalités</a><a href="index.html#clouds">Les clouds</a><a href="documentation.html">Documentation</a></nav><a class="global-download" href="index.html#download">Télécharger la bêta ↗</a></header>
+  <main>
+    <p class="doc-nav"><a href="index.html">← Accueil</a> · <a href="documentation.html">Documentation</a> · <a href="agent.html">Assistant IA</a></p>
+
+    <h1 id="agents-modeles">Agents &amp; modèles : réglages LLM et MCP</h1>
+    <p class="lead">Où brancher ton modèle d’IA et ton agent habituel dans bige-ops : la carte de chaque fournisseur, ce que tu y saisis, et la configuration du serveur MCP local.</p>
+    <p>Tout se règle dans <strong>Réglages → Agents / LLM &amp; MCP</strong>. L’IA reste optionnelle : composer, simuler, déployer et opérer fonctionnent sans clé.</p>
+
+    <h2 id="fournisseurs">Les fournisseurs de modèles</h2>
+    <p>Chaque carte a la même structure : le logo et le nom du fournisseur, une phrase sur ce qu’il apporte, les champs à remplir, puis « Enregistrer et valider » et une ligne d’état. Toute clé peut être effacée depuis sa carte. Les cartes apparaissent dans cet ordre, qui est aussi celui des groupes du sélecteur de modèle du chat.</p>
+    <table>
+      <thead>
+        <tr><th>Fournisseur</th><th>Ce que tu saisis</th><th>Ce que tu obtiens</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Modèle local</strong></td><td>rien : le modèle s’installe depuis la carte</td><td>Qwen3 1.7B sur ton processeur, sans clé et sans donnée envoyée hors de la machine. Proposé à l’agent une fois ses outils testés sur ton poste.</td></tr>
+        <tr><td><strong><a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">OpenRouter</a></strong></td><td>ta clé OpenRouter</td><td>une seule clé pour de nombreux modèles (Claude, GPT, Gemini, Mistral, Qwen, DeepSeek…), ou l’Auto Router qui choisit pour toi.</td></tr>
+        <tr><td><strong><a href="https://crosstensor.ai/" target="_blank" rel="noopener noreferrer">Crosstensor</a></strong> · bêta</td><td>ton jeton <code>ctc_…</code> et, si besoin, l’adresse de l’API</td><td>une passerelle hébergée en France chez OVHcloud, qui pseudonymise les données sensibles avant le modèle : sélection automatique, GPT, Gemini, Mistral, GLM et Claude avec un seul jeton. <a href="#crosstensor">Détails ci-dessous</a>.</td></tr>
+        <tr><td><strong><a href="https://console.mistral.ai/" target="_blank" rel="noopener noreferrer">Mistral</a></strong></td><td>ta clé Mistral</td><td>Mistral Large, Small et Codestral.</td></tr>
+        <tr><td><strong><a href="https://console.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic</a></strong></td><td>ta clé Anthropic et, en option, un budget de dépense</td><td>Claude Sonnet, Opus et Haiku. Le budget est un plafond local, enregistré dès que tu le modifies.</td></tr>
+        <tr><td><strong><a href="https://platform.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI</a></strong></td><td>ta clé OpenAI</td><td>les modèles GPT par l’API Chat Completions.</td></tr>
+        <tr><td><strong><a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a></strong></td><td>ta clé Google</td><td>les modèles Gemini par l’API compatible OpenAI.</td></tr>
+      </tbody>
+    </table>
+    <p>Dans le chat, le sélecteur regroupe les modèles par fournisseur configuré. Chaque modèle indique les niveaux de raisonnement qu’il accepte et son prix public de référence ; avec un routeur (OpenRouter Auto ou la sélection automatique Crosstensor), le modèle réellement utilisé dépend de la question.</p>
+
+    <h2 id="crosstensor">Crosstensor en détail</h2>
+    <ol>
+      <li>Crée un jeton sur ta page développeur Crosstensor.</li>
+      <li>Dans la carte Crosstensor, colle le jeton <code>ctc_…</code>, vérifie l’adresse de l’API, puis « Enregistrer et valider ».</li>
+      <li>Dans le chat, choisis « Sélection automatique » ou un modèle des groupes « Crosstensor » et « Crosstensor · Claude ».</li>
+    </ol>
+    <ul style="overflow-wrap:anywhere">
+      <li><strong>Jeton</strong> : crée-le sur ta <a href="https://chat.crosstensor.ai/developer/connections" target="_blank" rel="noopener noreferrer">page développeur Crosstensor</a> ; le lien « Obtenir un jeton » de la carte y mène.</li>
+      <li><strong>Adresse de l’API</strong> : préremplie avec <code>https://api.crosstensor.ai/gateway/v1</code>, l’adresse affichée sur la page développeur. Seule une adresse HTTPS est acceptée.</li>
+      <li><strong>Deux routes, un jeton</strong> : bige-ops dérive de cette adresse la route Chat Completions (<code>…/gateway/openai/v1</code>) et la route Messages d’Anthropic (<code>…/gateway/anthropic</code>). Le chat les présente en deux groupes : « Crosstensor » et « Crosstensor · Claude ».</li>
+      <li><strong>Sélection automatique</strong> : le modèle <code>crosstensor/auto</code> laisse Crosstensor classer la question puis choisir le modèle qui répond.</li>
+      <li><strong>Facturation</strong> : en crédits Crosstensor, sur ton compte Crosstensor. Voir les <a href="https://crosstensor.ai/tarifs/" target="_blank" rel="noopener noreferrer">tarifs Crosstensor</a>.</li>
+      <li><strong>Statut</strong> : bêta. Le chat et le choix des modèles sont livrés ; l’appel des outils de l’agent par la passerelle reste à valider sur des conversations réelles.</li>
+    </ul>
+    <p>La liste des modèles, la comparaison avec OpenRouter et les sources sont dans l’article <a href="blog/53-crosstensor-passerelle-ia-francaise.html">Crosstensor, la passerelle IA française qui protège tes données</a>.</p>
+
+    <h2 id="cles">Les clés restent sur ton poste</h2>
+    <ul>
+      <li>Les clés et jetons sont enregistrés dans les réglages locaux de l’app, à part du coffre de tes stacks.</li>
+      <li>Les appels partent de la partie native de l’app vers le fournisseur choisi, jamais depuis la page web de l’interface. Aucun serveur bige-ops n’est sur le chemin.</li>
+      <li>La facturation relève du compte que tu as ouvert chez le fournisseur.</li>
+      <li>Un agent relié par MCP voit seulement qu’une clé de modèle est configurée, jamais sa valeur.</li>
+    </ul>
+
+    <h2 id="mcp">Connecter ton agent par MCP</h2>
+    <p>Le serveur MCP (Model Context Protocol, le protocole qui donne des outils à un agent) est porté par le CLI livré avec l’app : <code>bige-ops mcp</code>, en local, sur l’entrée et la sortie standard. La carte « Connecter un agent local » prépare la configuration avec le chemin réel du binaire et ton workspace.</p>
+    <table>
+      <thead>
+        <tr><th>Agent</th><th>Où coller la configuration</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Codex</td><td>bloc <code>[mcp_servers.bige-ops]</code> dans <code>~/.codex/config.toml</code></td></tr>
+        <tr><td>Claude Code</td><td>commande <code>claude mcp add bige-ops</code>, à exécuter une fois dans ton terminal</td></tr>
+        <tr><td>Cursor</td><td>serveur <code>bige-ops</code> dans <code>.cursor/mcp.json</code> ou dans les réglages MCP de Cursor</td></tr>
+      </tbody>
+    </table>
+    <p>Exemple pour Codex, avec ton chemin de workspace :</p>
+    <pre><code>[mcp_servers.bige-ops]
+command = "bige-ops"
+args = ["mcp"]
+env = { BIGE_OPS_WORKSPACE = "/chemin/vers/ton/workspace" }</code></pre>
+    <p>Un autre client MCP se relie avec la même commande. Le premier outil à appeler, <code>get_setup_status</code>, dit à l’agent ce qui est configuré et où tu saisis ce qui manque.</p>
+    <ul>
+      <li><strong>Libre</strong> : lecture de l’état des stacks, de la consommation et des failles ; écritures locales dans une simulation.</li>
+      <li><strong>Après ton accord explicite</strong> : déploiement, pause, redémarrage, sauvegarde, en job suivi dans l’app.</li>
+      <li><strong>Refusé</strong> : coffre et identifiants, que tu saisis toi-même dans l’app.</li>
+    </ul>
+    <p>Le détail des classes de commandes est sur la page <a href="agent.html">Assistant IA &amp; connexion MCP</a>. Relier le client MCP hébergé de Crosstensor au serveur bige-ops est <strong>en conception</strong>.</p>
+
+    <p class="doc-nav" style="margin-top:2rem"><a href="agent.html">Assistant IA</a> · <a href="secrets.html">Secrets &amp; coffre</a> · <a href="cli.html">CLI &amp; MCP</a></p>
+    <footer class="site-footer"><div class="footer-intro"><a class="brand" href="index.html"><img src="favicon.svg" width="28" height="28" alt=""> bige-ops</a><p>Simple comme un PaaS ou un BaaS. Flexible pour migrer vers ton IaaS.</p></div><div class="cols"><div><h3 id="decouvrir">Découvrir</h3><ul><li><a href="index.html">Accueil</a></li><li><a href="features.html">Toutes les fonctionnalités</a></li><li><a href="hub.html">Hub &amp; espaces de travail</a></li><li><a href="layouts.html">Simulations</a></li><li><a href="install.html">Installer &amp; mettre à jour</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="glossaire.html">Glossaire</a></li></ul></div><div><h3 id="construire-deployer">Construire & déployer</h3><ul><li><a href="catalogue-prix.html">Catalogue &amp; estimations</a></li><li><a href="repos-vms-docker.html">Build &amp; déploiement</a></li><li><a href="reseau.html">Réseaux &amp; exposition</a></li><li><a href="migration.html">Migration</a></li><li><a href="oos.html">Object Storage</a></li><li><a href="config.html">Configuration</a></li><li><a href="cli.html">Terminal &amp; CLI</a></li></ul></div><div><h3 id="observer-decider">Observer & décider</h3><ul><li><a href="inventory.html">Inventaire cloud</a></li><li><a href="live.html">Live analytics</a></li><li><a href="billing.html">Consommation réelle</a></li><li><a href="optimisation.html">Optimisation · en développement</a></li><li><a href="vulnerabilites.html">Vulnérabilités</a></li><li><a href="secrets.html">Coffre &amp; secrets</a></li></ul></div><div><h3 id="documenter-partager">Documenter & partager</h3><ul><li><a href="notes-rapports.html">Notes &amp; documentation</a></li><li><a href="rapports.html">Rapports &amp; slides</a></li><li><a href="agent.html">Agent IA</a></li><li><a href="perimetre.html">Périmètre de la bêta</a></li><li><a href="https://github.com/simondelamarre/bige-ops-releases/releases">Notes de version</a></li><li><a href="https://github.com/simondelamarre/bige-ops-releases/issues">Retours &amp; suggestions</a></li></ul></div></div><p class="meta">Application gratuite · macOS & Linux · <a href="https://github.com/simondelamarre/bige-ops-releases/releases/latest">Télécharger la bêta</a></p></footer></main>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "dark" });
+  </script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"832d6ab228b14493977bbfcb74fac155"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
+
