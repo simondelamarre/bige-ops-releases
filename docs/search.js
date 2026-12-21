@@ -70,6 +70,15 @@
   const ignoredTerms = new Set(['avec', 'dans', 'depuis', 'des', 'du', 'une', 'les', 'pour', 'sur', 'par', 'comment', 'quoi', 'quel', 'quelle', 'est', 'sont', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'the', 'and', 'for', 'from', 'how', 'what']);
   const terms = (value) => normalize(value).split(/[^a-z0-9]+/).filter((word) => word.length > 1 && !ignoredTerms.has(word));
   const technicalTerms = new Set(['api', 'aws', 'cpu', 'cve', 'cwe', 'dns', 'gpu', 'ia', 'llm', 'npm', 'ovh', 'php', 'ram', 'r2', 's3', 'sql', 'ssh', 'tls', 'vm']);
+  // A query word matches a whole word, or the start of a longer one from three letters on:
+  // "cro" and "cross" find "crosstensor" even before the semantic model has loaded.
+  const matchWeight = (term, words) => {
+    if (words.has(term)) return 1;
+    if (term.length < 3) return 0;
+    for (const word of words) if (word.startsWith(term)) return 0.8;
+    return 0;
+  };
+  const coverage = (queryTerms, words) => queryTerms.reduce((sum, term) => sum + matchWeight(term, words), 0) / Math.max(1, queryTerms.length);
   const matchesIdentifiers = (doc, query) => {
     const identifiers = terms(query).filter((word) => /\d/.test(word) || technicalTerms.has(word));
     if (!identifiers.length) return true;
@@ -80,7 +89,7 @@
     const queryTerms = terms(query);
     const choices = (doc.snippets || []).map((text) => {
       const words = new Set(terms(text));
-      return { text, score: queryTerms.filter((term) => words.has(term)).length / Math.max(1, queryTerms.length) };
+      return { text, score: coverage(queryTerms, words) };
     }).sort((a, b) => b.score - a.score);
     const source = choices[0]?.score > 0 ? choices[0].text : (doc.description || '');
     const normalized = normalize(source);
@@ -99,13 +108,14 @@
     const description = normalize(doc.description || '');
     const titleTerms = new Set(terms(title));
     const descriptionTerms = new Set(terms(description));
-    const metadataCoverage = queryTerms.filter((term) => titleTerms.has(term) || descriptionTerms.has(term)).length / queryTerms.length;
-    const pageCoverage = queryTerms.filter((term) => pageTitleTerms.has(term)).length / queryTerms.length;
+    const metadataTerms = new Set([...titleTerms, ...descriptionTerms]);
+    const metadataCoverage = coverage(queryTerms, metadataTerms);
+    const pageCoverage = coverage(queryTerms, pageTitleTerms);
     const chunkCoverage = Math.max(0, ...(doc.snippets || []).map((snippet) => {
       const snippetTerms = new Set(terms(snippet));
-      return queryTerms.filter((term) => snippetTerms.has(term)).length / queryTerms.length;
+      return coverage(queryTerms, snippetTerms);
     }));
-    const titleCoverage = queryTerms.filter((term) => titleTerms.has(term)).length / queryTerms.length;
+    const titleCoverage = coverage(queryTerms, titleTerms);
     const phrase = normalize(query).replace(/[^a-z0-9]+/g, ' ').trim();
     const searchablePhrase = normalize(`${title} ${description}`).replace(/[^a-z0-9]+/g, ' ');
     const exactPhrase = phrase.length > 2 && (` ${searchablePhrase} `).includes(` ${phrase} `);
