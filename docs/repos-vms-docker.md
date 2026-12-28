@@ -41,8 +41,8 @@ sizing:
 Pour créer cette VM sans rien appliquer d’autre de la stack : **Déploiements → bloc de la VM → Créer la VM**. Le plan ne vise que le module de la VM ; il s’affiche, et la création est refusée s’il modifie ou détruit quoi que ce soit, ou crée autre chose que cette VM. En ligne de commande :
 
 ```bash
-bige-ops service-vm plan --stack tc --service agent-runner
-bige-ops service-vm create --stack tc --service agent-runner --yes
+bige-ops service-vm plan --stack prod --service agent-runner
+bige-ops service-vm create --stack prod --service agent-runner --yes
 ```
 
 Une fois la VM créée, `hosts.json` la liste et le bloc déploie le service seul, sur sa branche.

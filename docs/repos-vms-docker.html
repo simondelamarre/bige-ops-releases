@@ -107,6 +107,21 @@
 <p>Avant confirmation, bige-ops affiche l’image saine précédente, sa date, la référence Git, le commit et le service concerné. Le rollback remet cette image exacte sans build ni Terraform. Un digest GHCR est portable vers une autre VM autorisée à le lire ; une image construite sur VM n’est réutilisable que tant qu’elle existe sur cette cible.</p>
 <p>L’historique opérationnel local est borné à la version saine courante et à la précédente. Le nettoyage distant des paquets GHCR n’est pas automatique tant que bige-ops ne peut pas prouver qu’aucun autre workspace ne référence encore un digest.</p>
 
+<h2 id="un-service-sur-sa-propre-vm">Un service sur sa propre VM</h2>
+<p>Sur une stack Outscale multi-VM, un service <code>custom</code> qui ne doit pas partager la VM applicative — un runner d’agents, un worker gourmand — reçoit sa propre VM privée :</p>
+<pre><code>service_config:
+  agent-runner:
+    kind: custom
+    dedicated_vm: true      # VM &lt;stack&gt;-agent-runner, sous-réseau privé, sortie NAT
+    storage_gib: 20         # disque de la VM (défaut 20 Gio)
+sizing:
+  agent-runner_vm: tinav6.c1r2p3   # défaut tinav6.c2r4p3</code></pre>
+<p>Dans Visual, le champ <strong>Hébergement</strong> du service fait le même réglage. <code>vm_names.&lt;service&gt;_vm</code> renomme la VM. Le service sort du compose de la VM applicative ; son déploiement ne touche que sa VM, joignable par la VM applicative, et un déploiement complet la passe après la VM applicative. La mise en veille la réveille après l’app et l’arrête avant. Réservé aux stacks multi-VM avec <code>enable_nat: true</code>, un seul réplica.</p>
+<p>Dans <strong>Déploiements</strong>, le service a son propre bloc, au nom de sa VM. Tant que la VM n’existe pas, le déploiement reste fermé et le bouton <strong>Créer la VM</strong> la crée seule : le plan ne vise que le module de cette VM, il s’affiche, et la création est refusée s’il modifie ou détruit quoi que ce soit, ou crée autre chose que cette VM. En ligne de commande :</p>
+<pre><code>bige-ops service-vm plan --stack prod --service agent-runner
+bige-ops service-vm create --stack prod --service agent-runner --yes</code></pre>
+<p>Avant de proposer la création, bige-ops lit les quotas du compte Outscale : nombre de VM, cœurs, mémoire et volumes. Si un quota serait dépassé, la création est refusée et l’app dit lequel, avec l’usage, le maximum et le besoin ; demande alors une hausse à Outscale ou choisis un type plus petit. Le contrôle est refait juste avant la création. Si les quotas ne peuvent pas être lus, l’app l’indique sans bloquer.</p>
+
 <h2 id="comprendre-un-echec">Comprendre un échec</h2>
 <p>Relire le dépôt, la référence, le contexte et le Dockerfile, puis le suivi de l’opération. Un chemin incorrect, une image de base inaccessible ou un secret manquant peuvent bloquer le build. Un build réussi ne garantit pas que le service démarre correctement : ses logs et son état d’exécution restent à consulter.</p>
 <p>Le redémarrage d’un service existant ne reconstruit pas son image. Pour changer de code, utiliser le déploiement avec la référence choisie. Aucune garantie générale de déploiement sans interruption n’est déduite de ces commandes.</p>
